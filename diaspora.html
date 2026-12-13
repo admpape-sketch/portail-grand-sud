@@ -1,81 +1,171 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Diaspora | Portail Grand Sud — Saint-Louis-du-Sud</title>
-  <meta name="description"
-    content="Portail Grand Sud : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
-  <meta name="theme-color" content="#0b5ed7">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Diaspora | SudHorison — Saint-Louis-du-Sud</title>
+  <meta name="description" content="SudHorison : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
+  <meta name="theme-color" content="#6d28d9">
+  <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
+  <link rel="apple-touch-icon" href="vil.jpg">
+
+  <link id="main-css" rel="stylesheet" href="style.css"
+        onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
 </head>
 
-
-<!-- Page : diaspora.html — contenu complet en français (les boutons FR/KR/EN le traduisent). Données : communes/saint-louis-du-sud.js -->
 <body data-page="diaspora" class="p-diaspora">
   <a class="skip" href="#app">Aller au contenu</a>
-  <div id="top">
-    <header>
-      <div class="top">
-        <a class="brand" href="index.html"><span class="mk">🌊</span><span><b>Portail Grand Sud</b><small>SudHorison</small></span></a>
-        <div class="comm"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>Commune pilote</em></div>
-        <div class="lang">
-          <button class="on" onclick="setLang(0)">FR</button><button class="" onclick="setLang(1)">KR</button><button class="" onclick="setLang(2)">EN</button>
-        </div>
-        <a class="don" target="_blank" rel="noopener" href="https://wa.me/50939045395?text=Bonjou%20Portail%20Grand%20Sud">💛 Faites un don</a>
-      </div>
-      <nav>
-        <a href="index.html" class="">🏠 Accueil</a><a href="citoyen.html" class="">🗳️ Espace Citoyen</a><a href="actualites.html" class="">📰 Actualités</a><a href="annuaire.html" class="">📒 Annuaire</a><a href="economie.html" class="">⚓ Économie</a><a href="diaspora.html" class="on">🌍 Diaspora</a><a href="decouvrir.html" class="">🏝️ Découvrir</a><a href="contact.html" class="">✉️ Contact</a>
-      </nav>
-    </header>
-  </div>
-  <main id="app">
-    <section class="hero" style="--im:url('img/diaspora-sls.jpg')">
-      <div class="hero-in"><span class="chip">📍 Saint-Louis-du-Sud · Commune pilote</span>
-        <h1>Diaspora &amp; projets — Saint-Louis-du-Sud</h1>
-      </div>
-    </section>
-    <div id="cards" class="cards">
-      <div class="card">
-        <h2><span class="ico">🏗️</span>Projets communautaires suivis</h2>
-        <p>Suivi transparent avec photos datées et états d’avancement : adduction d’eau potable,
-          réhabilitation d’écoles, reboisement des bassins versants et éclairage solaire.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🌍</span>Associations de natifs à l’étranger</h2>
-        <p>Répertoire des regroupements de Saint-Louisiens établis aux États-Unis, au Canada, en France, dans
-          la Caraïbe et en Amérique latine. Associations : faites-vous référencer via la page Contact.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🧭</span>Guide d’appui et d’investissement sûr</h2>
-        <p>4 règles d’or avant de financer une action locale : 1. Identifier un comité de gestion reconnu sur
-          place. 2. Exiger un devis détaillé et un calendrier. 3. Procéder par tranches liées aux preuves
-          d’avancement. 4. Publier un bilan public à la fin du projet.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🤲</span>Appels à solidarité validés</h2>
-        <p>Besoins urgents vérifiés sur le terrain par nos correspondants (urgences médicales communautaires,
-          kits scolaires, réponse post-intempéries).</p>
-      </div>
-    </div>
-  </main>
-  <footer id="foot">
-    <div class="fg">
-      <div><b>🌊 Portail Grand Sud</b>Portail citoyen indépendant du Grand Sud d’Haïti, lancé avec
-        Saint-Louis-du-Sud comme commune pilote.</div>
-      <div>
-        <b>Navigation</b><a href="index.html">🏠 Accueil</a><a href="citoyen.html">🗳️ Espace Citoyen</a><a href="actualites.html">📰 Actualités</a><a href="annuaire.html">📒 Annuaire</a><a href="economie.html">⚓ Économie</a><a href="diaspora.html">🌍 Diaspora</a><a href="decouvrir.html">🏝️ Découvrir</a><a href="contact.html">✉️ Contact</a>
-      </div>
-      <div>
-        <b>Contact &amp; don</b><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💬 WhatsApp +509 3904 5395</a><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💛 Faites un don</a>
-      </div>
-    </div>
-    <div class="copy">© 2026 Portail Grand Sud · SudHorison</div>
-  </footer>
+  <div id="top"></div>
+  <main id="app"></main>
+  <footer id="foot"></footer>
   <noscript>Ce portail nécessite JavaScript.</noscript>
-  <script src="js/site.js"></script>
-  <script src="js/app.js"></script>
-</body>
 
+  <script>
+  window.PAGE = {
+   "k": "diaspora",
+   "n": ["Diaspora", "Dyaspora", "Diaspora"],
+   "h": [
+    "Diaspora & projets — Saint-Louis-du-Sud",
+    "Dyaspora & pwojè — Sen Lwi di Sid",
+    "Diaspora & projects — Saint-Louis-du-Sud"
+   ],
+   "s": [
+    [
+     ["Projets communautaires suivis", "Pwojè kominotè ki swiv", "Tracked community projects"],
+     [
+      "Suivi transparent avec photos datées et états d’avancement : adduction d’eau potable, réhabilitation d’écoles, reboisement des bassins versants et éclairage solaire.",
+      "Swivi transparan ak foto ki gen dat ak eta avansman : adisyon dlo potab, rehabilitasyon lekòl, rebwazman basen vèsan ak ekleraj solè.",
+      "Transparent tracking with dated photos and progress updates: drinking water supply, school rehabilitation, watershed reforestation, and solar lighting."
+     ]
+    ],
+    [
+     ["Associations de natifs à l’étranger", "Asosyasyon natif natal aletranje", "Hometown associations abroad"],
+     [
+      "Répertoire des regroupements de Saint-Louisiens établis aux États-Unis, au Canada, en France, dans la Caraïbe et en Amérique latine. Associations : faites-vous référencer via la page Contact.",
+      "Repertwa gwoupman moun Sen Lwi ki tabli Ozetazini, Kanada, Lafrans, Karayib la ak Amerik Latin nan. Asosyasyon yo : fè referansye nou atravè paj Kontak la.",
+      "Directory of Saint-Louis-du-Sud groups in the United States, Canada, France, the Caribbean, and Latin America. Associations: register via the Contact page."
+     ]
+    ],
+    [
+     ["Guide d’appui et d’investissement sûr", "Gid pou sipò ak envestisman an sekirite", "Guide to safe support & investment"],
+     [
+      "4 règles d’or avant de financer une action locale : 1. Identifier un comité de gestion reconnu sur place. 2. Exiger un devis détaillé et un calendrier. 3. Procéder par tranches liées aux preuves d’avancement. 4. Publier un bilan public à la fin du projet.",
+      "4 règ an lò anvan ou finanse yon aksyon lokal : 1. Idantifye yon komite jesyon rekonèt sou plas. 2. Mande yon devi detaye ak yon kalandriye. 3. Peye pa tranch ki lye ak prèv avansman. 4. Pibliye yon bilan piblik lè pwojè a fini.",
+      "4 golden rules before funding a local initiative: 1. Identify a recognized local management committee. 2. Require a detailed quote and schedule. 3. Disburse in tranches tied to progress proof. 4. Publish a public report upon completion."
+     ]
+    ],
+    [
+     ["Appels à solidarité validés", "Apèl solidarite ki valide", "Validated solidarity appeals"],
+     [
+      "Besoins urgents vérifiés sur le terrain par nos correspondants (urgences médicales communautaires, kits scolaires, réponse post-intempéries).",
+      "Bezwen ijan korespondan nou yo verifye sou teren an (ijans medikal kominotè, twous lekòl, repons apre move tan).",
+      "Urgent needs verified on the ground by our correspondents (community medical emergencies, school kits, post-storm response)."
+     ]
+    ]
+   ]
+  };
+
+  (function(){
+    var fallbackFav = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg";
+    var probe = new Image();
+    probe.src = "vil.jpg";
+    probe.onerror = function(){
+      var subProbe = new Image();
+      subProbe.src = "img/vil.jpg";
+      subProbe.onload = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = "img/vil.jpg";
+      };
+      subProbe.onerror = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = fallbackFav;
+      };
+    };
+
+    var LN = ["FR", "KR", "EN"];
+    var lang = 0;
+    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+
+    var NAV_ITEMS = [
+      { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
+      { f: "citoyen.html", k: "citoyen", n: ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"] },
+      { f: "actualites.html", k: "actualites", n: ["Actualités", "Nouvèl", "News"] },
+      { f: "annuaire.html", k: "annuaire", n: ["Annuaire", "Anyè", "Directory"] },
+      { f: "economie.html", k: "economie", n: ["Économie", "Ekonomi", "Economy"] },
+      { f: "diaspora.html", k: "diaspora", n: ["Diaspora", "Dyaspora", "Diaspora"] },
+      { f: "decouvrir.html", k: "decouvrir", n: ["Découvrir", "Dekouvri", "Discover"] },
+      { f: "contact.html", k: "contact", n: ["Contact", "Kontak", "Contact"] }
+    ];
+
+    var ICONS = ["🏗️", "🌍", "🧭", "🤲"];
+    var DON_TXT = ["💛 Faites un don", "💛 Fè yon don", "💛 Donate"];
+    var PILOT_TXT = ["Commune pilote", "Komin pilòt", "Pilot commune"];
+    var FOOT_TXT = [
+      "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+      "© 2026 SudHorison · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
+      "© 2026 SudHorison · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
+    ];
+
+    function t(arr){ return arr ? arr[lang] : ""; }
+
+    function renderDiaspora(){
+      var p = window.PAGE;
+      document.documentElement.lang = ["fr", "ht", "en"][lang];
+      document.title = t(p.n) + " | SudHorison — Saint-Louis-du-Sud";
+
+      var topEl = document.getElementById("top");
+      if(topEl){
+        topEl.innerHTML =
+          "<header>" +
+            "<div class=\"top\">" +
+              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorison</b><small>Portail Grand Sud</small></span></a>" +
+              "<div class=\"comm\"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>" + t(PILOT_TXT) + "</em></div>" +
+              "<div class=\"lang\">" + LN.map(function(l, i){
+                return "<button type=\"button\" class=\"" + (i === lang ? "on" : "") + "\" onclick=\"window.__setLangDia(" + i + ")\">" + l + "</button>";
+              }).join("") + "</div>" +
+              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorison\">" + t(DON_TXT) + "</a>" +
+            "</div>" +
+            "<nav>" + NAV_ITEMS.map(function(item){
+              return "<a href=\"" + item.f + "\" class=\"" + (item.k === p.k ? "on" : "") + "\">" + t(item.n) + "</a>";
+            }).join("") + "</nav>" +
+          "</header>";
+      }
+
+      var appEl = document.getElementById("app");
+      if(appEl){
+        var cardsHtml = p.s.map(function(sec, idx){
+          return "<div class=\"card\"><h2><span class=\"ico\">" + (ICONS[idx] || "•") + "</span>" + t(sec[0]) + "</h2><p>" + t(sec[1]) + "</p></div>";
+        }).join("");
+
+        appEl.innerHTML =
+          "<section class=\"hero\" style=\"--im:url('diaspora-sls.jpg')\">" +
+            "<div class=\"hero-in\">" +
+              "<span class=\"chip\">📍 Saint-Louis-du-Sud · " + t(PILOT_TXT) + "</span>" +
+              "<h1>" + t(p.h) + "</h1>" +
+            "</div>" +
+          "</section>" +
+          "<div id=\"cards\" class=\"cards\">" + cardsHtml + "</div>";
+      }
+
+      var footEl = document.getElementById("foot");
+      if(footEl){
+        footEl.innerHTML = "<div class=\"copy\">" + t(FOOT_TXT) + "</div>";
+      }
+    }
+
+    window.__setLangDia = function(i){
+      lang = i;
+      try { localStorage.setItem("lang", i); } catch(e){}
+      renderDiaspora();
+    };
+
+    renderDiaspora();
+  })();
+  </script>
+
+  <script src="site.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/site.js';document.body.appendChild(s);}"></script>
+  <script src="app.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/app.js';document.body.appendChild(s);}"></script>
+</body>
 </html>
