@@ -1,139 +1,225 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Découvrir | Portail Grand Sud — Saint-Louis-du-Sud</title>
-  <meta name="description"
-    content="Portail Grand Sud : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
-  <meta name="theme-color" content="#0b5ed7">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Découvrir | SudHorison — Saint-Louis-du-Sud</title>
+  <meta name="description" content="SudHorison : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
+  <meta name="theme-color" content="#a16207">
+  <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
+  <link rel="apple-touch-icon" href="vil.jpg">
+
+  <link id="main-css" rel="stylesheet" href="style.css"
+        onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
 </head>
 
-
-<!-- Page : decouvrir.html — contenu complet en français (les boutons FR/KR/EN le traduisent). Données : communes/saint-louis-du-sud.js -->
 <body data-page="decouvrir" class="p-decouvrir">
   <a class="skip" href="#app">Aller au contenu</a>
-  <div id="top">
-    <header>
-      <div class="top">
-        <a class="brand" href="index.html"><span class="mk">🌊</span><span><b>Portail Grand Sud</b><small>SudHorison</small></span></a>
-        <div class="comm"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>Commune pilote</em></div>
-        <div class="lang">
-          <button class="on" onclick="setLang(0)">FR</button><button class="" onclick="setLang(1)">KR</button><button class="" onclick="setLang(2)">EN</button>
-        </div>
-        <a class="don" target="_blank" rel="noopener" href="https://wa.me/50939045395?text=Bonjou%20Portail%20Grand%20Sud">💛 Faites un don</a>
-      </div>
-      <nav>
-        <a href="index.html" class="">🏠 Accueil</a><a href="citoyen.html" class="">🗳️ Espace Citoyen</a><a href="actualites.html" class="">📰 Actualités</a><a href="annuaire.html" class="">📒 Annuaire</a><a href="economie.html" class="">⚓ Économie</a><a href="diaspora.html" class="">🌍 Diaspora</a><a href="decouvrir.html" class="on">🏝️ Découvrir</a><a href="contact.html" class="">✉️ Contact</a>
-      </nav>
-    </header>
-  </div>
-  <main id="app">
-    <section class="hero" style="--im:url('img/decouvrir-sls.jpg')">
-      <div class="hero-in"><span class="chip">📍 Saint-Louis-du-Sud · Commune pilote</span>
-        <h1>Découvrir Saint-Louis-du-Sud : histoire, patrimoine et paysages du Grand Sud</h1>
-        <div class="facts">
-          <div><b>185,71 km²</b><span>Superficie (IHSI, 2012)</span></div>
-          <div><b>8</b><span>Sections communales</span></div>
-          <div><b>1748</b><span>Prise du Fort Saint-Louis (19 mars)</span></div>
-        </div>
-      </div>
-    </section>
-    <div id="cards" class="cards">
-      <div class="card">
-        <h2><span class="ico">🏝️</span>Une commune tournée vers la baie</h2>
-        <p>Saint-Louis-du-Sud est une commune du département du Sud, dans l’arrondissement d’Aquin. Son
-          histoire et son organisation territoriale sont étroitement liées à la baie de Saint-Louis, au
-          littoral et aux activités des communautés vivant entre la côte et les terres de l’intérieur. La
-          commune possède un patrimoine historique qui mérite d’être documenté, protégé et transmis aux
-          générations futures.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🏰</span>Le Fort Saint-Louis et la mémoire de 1748</h2>
-        <p>Le Fort Saint-Louis se trouve sur un îlot de la baie et témoigne de l’importance stratégique de
-          cette côte durant la période coloniale. Selon le Bulletin no 15 de l’Institut de sauvegarde du
-          patrimoine national (ISPAN), le 19 mars 1748, une escadre britannique commandée par le vice-amiral
-          Charles Knowles prit le fort. L’épisode s’inscrit dans la rivalité entre puissances européennes pour
-          le contrôle des routes maritimes des Antilles à l’époque coloniale.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">⚓</span>Le Fort des Oliviers : un patrimoine côtier</h2>
-        <p>Le Fort des Oliviers est situé sur une péninsule rocheuse près du bourg de Saint-Louis-du-Sud.
-          Visit Haiti le décrit comme une fortification du début du XVIIIe siècle et indique une construction
-          en 1702. Ses murs de pierre, ses passages, ses anciennes positions d’artillerie et sa situation face
-          à la baie en font un témoin important de l’histoire militaire et maritime de la région. Le Fort
-          Saint-Louis, situé sur un îlot visible depuis le rivage, est présenté par la même source comme un
-          ouvrage associé. Les deux sites sont distincts, chacun avec sa propre histoire.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🗺️</span>Géographie et sections communales</h2>
-        <p>Saint-Louis-du-Sud couvre 185,71 km² (IHSI, 2012). La commune compte huit sections communales :
-          Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette et Corail-Henri,
-          auxquelles s’ajoute le centre-ville, au bord de la baie.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">👥</span>Population</h2>
-        <p>Selon un tableau de l’IHSI repris dans les estimations démographiques 2024, la population rurale de
-          Saint-Louis-du-Sud est de 67 979 habitants. Ce chiffre ne concerne que le milieu rural : il ne
-          représente pas la population totale de la commune.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🌊</span>La baie, le littoral et les paysages</h2>
-        <p>La baie de Saint-Louis constitue l’un des paysages les plus reconnaissables de la commune. Le
-          littoral, les petites anses, les espaces plantés de cocotiers et les reliefs visibles autour de la
-          baie composent un environnement à forte valeur paysagère. Ces milieux sont aussi liés à la vie
-          quotidienne des habitants, notamment à la pêche et aux activités côtières. Leur mise en valeur
-          touristique doit aller de pair avec la protection des écosystèmes, la gestion des déchets et le
-          respect des usages des communautés locales.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🎶</span>Culture, gastronomie et vie communautaire</h2>
-        <p>La fête patronale de Saint-Louis, célébrée le 25 août selon les usages locaux, fait partie des
-          rendez-vous de la vie communautaire. La pêche, l’agriculture, le commerce et les échanges de
-          proximité contribuent à l’économie et aux pratiques quotidiennes de la commune. La cuisine du
-          littoral haïtien met souvent à l’honneur les produits de la mer et les produits agricoles locaux.
-          SudHorison invite les habitants et les personnes originaires de la commune à documenter les
-          traditions, les artistes, les récits familiaux et les savoir-faire, en indiquant les sources et les
-          témoignages recueillis.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🧭</span>Préserver et faire découvrir le patrimoine</h2>
-        <p>Les forts et les paysages de la baie sont des biens patrimoniaux fragiles. Avant toute visite,
-          renseignez-vous auprès de personnes et de guides locaux sur l’accès, les conditions de sécurité et
-          l’état des lieux. Évitez de déplacer des pierres, de toucher aux vestiges, de laisser des déchets ou
-          de vous approcher des parties instables. La valorisation durable du patrimoine suppose aussi
-          l’implication des habitants, la transmission de l’histoire et des initiatives de conservation
-          documentées.</p>
-      </div>
-    </div>
-    <p class="src"><b>Sources :</b>
-      <a href="https://www.haitidocs.org/doc/ispan-bulletin-2010-08?lang=fr" target="_blank" rel="noopener">Bulletin no 15 de l’ISPAN (2010)</a>
-      ·
-      <a href="https://visithaiti.com/fr/histoire-patrimoine/le-fort-des-oliviers/" target="_blank" rel="noopener">Visit Haiti — Fort des Oliviers</a>
-      ·
-      <a href="https://ihsi.gouv.ht/statistiques/statistiques_demographiques_et_sociales/data_set" target="_blank" rel="noopener">IHSI — données démographiques</a>
-      ·
-      <a href="https://agripubhaiti.org/wp-content/uploads/2025/03/IHSI-POPULATION-2012.pdf" target="_blank" rel="noopener">IHSI — population et superficie 2012</a>
-    </p>
-  </main>
-  <footer id="foot">
-    <div class="fg">
-      <div><b>🌊 Portail Grand Sud</b>Portail citoyen indépendant du Grand Sud d’Haïti, lancé avec
-        Saint-Louis-du-Sud comme commune pilote.</div>
-      <div>
-        <b>Navigation</b><a href="index.html">🏠 Accueil</a><a href="citoyen.html">🗳️ Espace Citoyen</a><a href="actualites.html">📰 Actualités</a><a href="annuaire.html">📒 Annuaire</a><a href="economie.html">⚓ Économie</a><a href="diaspora.html">🌍 Diaspora</a><a href="decouvrir.html">🏝️ Découvrir</a><a href="contact.html">✉️ Contact</a>
-      </div>
-      <div>
-        <b>Contact &amp; don</b><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💬 WhatsApp +509 3904 5395</a><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💛 Faites un don</a>
-      </div>
-    </div>
-    <div class="copy">© 2026 Portail Grand Sud · SudHorison</div>
-  </footer>
+  <div id="top"></div>
+  <main id="app"></main>
+  <footer id="foot"></footer>
   <noscript>Ce portail nécessite JavaScript.</noscript>
-  <script src="js/site.js"></script>
-  <script src="js/app.js"></script>
-</body>
 
+  <script>
+  window.PAGE = {
+   "k": "decouvrir",
+   "n": ["Découvrir", "Dekouvri", "Discover"],
+   "h": [
+    "Découvrir Saint-Louis-du-Sud : histoire, patrimoine et paysages du Grand Sud",
+    "Dekouvri Sen Lwi di Sid : istwa, eritaj ak peyizaj Gran Sid la",
+    "Discover Saint-Louis-du-Sud: history, heritage & landscapes of the Grand Sud"
+   ],
+   "facts": [
+    ["185,71 km²", ["Superficie (IHSI, 2012)", "Sipèfisi (IHSI, 2012)", "Area (IHSI, 2012)"]],
+    ["8", ["Sections communales", "Seksyon kominal", "Communal sections"]],
+    ["1748", ["Prise du Fort Saint-Louis (19 mars)", "Priz Fò Sen Lwi (19 mas)", "Capture of Fort Saint-Louis (March 19)"]]
+   ],
+   "s": [
+    [
+     ["Une commune tournée vers la baie", "Yon komin ki louvri sou bè a", "A commune facing the bay"],
+     [
+      "Saint-Louis-du-Sud est une commune du département du Sud, dans l’arrondissement d’Aquin. Son histoire et son organisation territoriale sont étroitement liées à la baie de Saint-Louis, au littoral et aux activités des communautés vivant entre la côte et les terres de l’intérieur. La commune possède un patrimoine historique qui mérite d’être documenté, protégé et transmis aux générations futures.",
+      "Sen Lwi di Sid se yon komin nan depatman Sid la, nan awondisman Aken. Istwa li ak òganizasyon teritoryal li mare sere ak bè Sen Lwi, litoral la ak aktivite kominote k ap viv ant kòt la ak tè andedan yo. Komin nan gen yon eritaj istorik ki merite dokimante, pwoteje epi transmèt bay jenerasyon k ap vini yo.",
+      "Saint-Louis-du-Sud is a commune in the Sud department, within the Aquin arrondissement. Its history and territorial organization are closely tied to the Bay of Saint-Louis, the coast, and the livelihoods of communities between the shoreline and inland areas. The commune holds historical heritage that deserves to be documented, protected, and passed on to future generations."
+     ]
+    ],
+    [
+     ["Le Fort Saint-Louis et la mémoire de 1748", "Fò Sen Lwi ak memwa 1748 la", "Fort Saint-Louis and the memory of 1748"],
+     [
+      "Le Fort Saint-Louis se trouve sur un îlot de la baie et témoigne de l’importance stratégique de cette côte durant la période coloniale. Selon le Bulletin no 15 de l’Institut de sauvegarde du patrimoine national (ISPAN), le 19 mars 1748, une escadre britannique commandée par le vice-amiral Charles Knowles prit le fort. L’épisode s’inscrit dans la rivalité entre puissances européennes pour le contrôle des routes maritimes des Antilles à l’époque coloniale.",
+      "Fò Sen Lwi chita sou yon ti zile nan bè a e li montre enpòtans estratejik kòt sa a pandan epòk kolonyal la. Dapre Bilten nimewo 15 Enstiti Sovgad Eritaj Nasyonal la (ISPAN), 19 mas 1748, yon eskad britanik vis-amiral Charles Knowles t ap kòmande te pran fò a. Evènman sa a fè pati rivalite ant pisans ewopeyen yo pou kontwole wout maritim Karayib la nan epòk kolonyal la.",
+      "Fort Saint-Louis sits on a small island in the bay and reflects the strategic importance of this coast during the colonial period. According to Bulletin No. 15 of the National Heritage Preservation Institute (ISPAN), on March 19, 1748, a British squadron commanded by Vice-Admiral Charles Knowles captured the fort. The event belongs to the rivalry among European powers for control of Caribbean sea lanes during the colonial era."
+     ]
+    ],
+    [
+     ["Le Fort des Oliviers : un patrimoine côtier", "Fò Zolivye : yon eritaj kotyè", "Fort des Oliviers: coastal heritage"],
+     [
+      "Le Fort des Oliviers est situé sur une péninsule rocheuse près du bourg de Saint-Louis-du-Sud. Visit Haiti le décrit comme une fortification du début du XVIIIe siècle et indique une construction en 1702. Ses murs de pierre, ses passages, ses anciennes positions d’artillerie et sa situation face à la baie en font un témoin important de l’histoire militaire et maritime de la région. Le Fort Saint-Louis, situé sur un îlot visible depuis le rivage, est présenté par la même source comme un ouvrage associé. Les deux sites sont distincts, chacun avec sa propre histoire.",
+      "Fò Zolivye chita sou yon penensil wòch toupre bouk Sen Lwi di Sid. Visit Haiti dekri l kòm yon fòtifikasyon nan kòmansman XVIIIe syèk la epi endike konstriksyon li fèt an 1702. Mi wòch li yo, pasaj li yo, ansyen pozisyon atiri li yo ak pozisyon li anfas bè a fè l vin yon temwen enpòtan sou istwa militè ak maritim rejyon an. Fò Sen Lwi, ki sou yon ti zile nou ka wè depi sou rivaj la, prezante nan menm sous la kòm yon lòt ouvraj ki asosye avè l. De sit sa yo diferan, chak youn gen pwòp istwa pa l.",
+      "Fort des Oliviers stands on a rocky peninsula near the town center of Saint-Louis-du-Sud. Visit Haiti describes it as an early 18th-century fortification built in 1702. Its stone walls, passages, former artillery positions, and location facing the bay make it an important witness to the region's military and maritime history. Fort Saint-Louis, located on an islet visible from shore, is presented by the same source as a related structure. Both sites are distinct, each with its own history."
+     ]
+    ],
+    [
+     ["Géographie et sections communales", "Jewografi ak seksyon kominal yo", "Geography & communal sections"],
+     [
+      "Saint-Louis-du-Sud couvre 185,71 km² (IHSI, 2012). La commune compte huit sections communales : Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette et Corail-Henri, auxquelles s’ajoute le centre-ville, au bord de la baie.",
+      "Sen Lwi di Sid kouvri 185,71 km² (IHSI, 2012). Komin nan gen uit seksyon kominal : Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette ak Corail-Henri, anplis sant vil la ki bò bè a.",
+      "Saint-Louis-du-Sud covers 185.71 km² (IHSI, 2012). The commune has eight communal sections: Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, and Corail-Henri, alongside the town center by the bay."
+     ]
+    ],
+    [
+     ["Population", "Popilasyon", "Population"],
+     [
+      "Selon un tableau de l’IHSI repris dans les estimations démographiques 2024, la population rurale de Saint-Louis-du-Sud est de 67 979 habitants. Ce chiffre ne concerne que le milieu rural : il ne représente pas la population totale de la commune.",
+      "Dapre yon tablo IHSI ki reprann nan estimasyon demografik 2024 yo, popilasyon riral Sen Lwi di Sid se 67 979 abitan. Chif sa a konsène sèlman zòn riral la : li pa reprezante popilasyon total komin nan.",
+      "According to an IHSI table cited in the 2024 demographic estimates, the rural population of Saint-Louis-du-Sud is 67,979 inhabitants. This figure covers only the rural area: it does not represent the commune's total population."
+     ]
+    ],
+    [
+     ["La baie, le littoral et les paysages", "Bè a, litoral la ak peyizaj yo", "The bay, coast & landscapes"],
+     [
+      "La baie de Saint-Louis constitue l’un des paysages les plus reconnaissables de la commune. Le littoral, les petites anses, les espaces plantés de cocotiers et les reliefs visibles autour de la baie composent un environnement à forte valeur paysagère. Ces milieux sont aussi liés à la vie quotidienne des habitants, notamment à la pêche et aux activités côtières. Leur mise en valeur touristique doit aller de pair avec la protection des écosystèmes, la gestion des déchets et le respect des usages des communautés locales.",
+      "Bè Sen Lwi a se youn nan peyizaj moun rekonèt pi fasil nan komin nan. Litoral la, ti ans yo, espas ki gen pye kokoye ak relèf ki vizib alantou bè a fòme yon anviwònman ki gen gwo valè peyizajè. Milye sa yo mare tou ak lavi chak jou moun yo, sitou lapèch ak aktivite kotyè yo. Mete yo an valè pou touris dwe mache ansanm ak pwoteksyon ekosistèm yo, jesyon dechè ak respè abitid kominote lokal yo.",
+      "The Bay of Saint-Louis is one of the commune's most recognizable landscapes. The coastline, small coves, coconut groves, and surrounding hills form an environment of strong scenic value. These spaces are also tied to everyday life, especially fishing and coastal activities. Tourism development must go hand in hand with ecosystem protection, waste management, and respect for local community practices."
+     ]
+    ],
+    [
+     ["Culture, gastronomie et vie communautaire", "Kilti, gastronomi ak lavi kominotè", "Culture, cuisine & community life"],
+     [
+      "La fête patronale de Saint-Louis, célébrée le 25 août selon les usages locaux, fait partie des rendez-vous de la vie communautaire. La pêche, l’agriculture, le commerce et les échanges de proximité contribuent à l’économie et aux pratiques quotidiennes de la commune. La cuisine du littoral haïtien met souvent à l’honneur les produits de la mer et les produits agricoles locaux. SudHorison invite les habitants et les personnes originaires de la commune à documenter les traditions, les artistes, les récits familiaux et les savoir-faire, en indiquant les sources et les témoignages recueillis.",
+      "Fèt patwonal Sen Lwi, ki selebre 25 out dapre tradisyon lokal yo, fè pati gwo randevou lavi kominotè a. Lapèch, agrikilti, komès ak echanj pwoksimite kontribye nan ekonomi ak pratik chak jou komin nan. Gastronomi litoral ayisyen an mete pwodui lanmè ak pwodui agrikòl lokal yo anpil an valè. SudHorison envite moun ki abite nan komin nan ak moun ki soti ladan l dokimante tradisyon, atis, istwa familyal ak konesans lokal yo, toutpandan yo endike sous ak temwayaj yo rasanble.",
+      "The patron-saint festival of Saint-Louis, celebrated on August 25 according to local tradition, is a key community gathering. Fishing, agriculture, trade, and local exchange shape the commune's economy and daily life. Haitian coastal cuisine highlights seafood and local farm products. SudHorison invites residents and natives of the commune to document traditions, artists, family histories, and local know-how, citing sources and testimonies gathered."
+     ]
+    ],
+    [
+     ["Préserver et faire découvrir le patrimoine", "Prezève epi fè dekouvri eritaj la", "Preserve & share heritage"],
+     [
+      "Les forts et les paysages de la baie sont des biens patrimoniaux fragiles. Avant toute visite, renseignez-vous auprès de personnes et de guides locaux sur l’accès, les conditions de sécurité et l’état des lieux. Évitez de déplacer des pierres, de toucher aux vestiges, de laisser des déchets ou de vous approcher des parties instables. La valorisation durable du patrimoine suppose aussi l’implication des habitants, la transmission de l’histoire et des initiatives de conservation documentées.",
+      "Fò yo ak peyizaj bè a se byen eritaj frajil. Anvan nenpòt vizit, mande moun nan zòn nan ak gid lokal yo enfòmasyon sou aksè, kondisyon sekirite ak eta kote yo. Evite deplase wòch, manyen vestij yo, kite fatra oswa pwoche bò kote pati ki pa solid. Mete eritaj la an valè yon fason dirab mande tou patisipasyon abitan yo, transmisyon istwa a ak inisyativ konsèvasyon ki dokimante.",
+      "The forts and bay landscapes are fragile heritage assets. Before any visit, check with local residents and guides regarding access, safety conditions, and site status. Avoid moving stones, touching ruins, leaving waste, or approaching unstable areas. Sustainable heritage stewardship also relies on resident involvement, passing down history, and documented conservation efforts."
+     ]
+    ]
+   ],
+   "sources": [
+    ["Bulletin no 15 de l’ISPAN (2010)", "https://www.haitidocs.org/doc/ispan-bulletin-2010-08?lang=fr"],
+    ["Visit Haiti — Fort des Oliviers", "https://visithaiti.com/fr/histoire-patrimoine/le-fort-des-oliviers/"],
+    ["IHSI — données démographiques", "https://ihsi.gouv.ht/statistiques/statistiques_demographiques_et_sociales/data_set"],
+    ["IHSI — population et superficie 2012", "https://agripubhaiti.org/wp-content/uploads/2025/03/IHSI-POPULATION-2012.pdf"]
+   ]
+  };
+
+  (function(){
+    var fallbackFav = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg";
+    var probe = new Image();
+    probe.src = "vil.jpg";
+    probe.onerror = function(){
+      var subProbe = new Image();
+      subProbe.src = "img/vil.jpg";
+      subProbe.onload = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = "img/vil.jpg";
+      };
+      subProbe.onerror = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = fallbackFav;
+      };
+    };
+
+    var LN = ["FR", "KR", "EN"];
+    var lang = 0;
+    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+
+    var NAV_ITEMS = [
+      { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
+      { f: "citoyen.html", k: "citoyen", n: ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"] },
+      { f: "actualites.html", k: "actualites", n: ["Actualités", "Nouvèl", "News"] },
+      { f: "annuaire.html", k: "annuaire", n: ["Annuaire", "Anyè", "Directory"] },
+      { f: "economie.html", k: "economie", n: ["Économie", "Ekonomi", "Economy"] },
+      { f: "diaspora.html", k: "diaspora", n: ["Diaspora", "Dyaspora", "Diaspora"] },
+      { f: "decouvrir.html", k: "decouvrir", n: ["Découvrir", "Dekouvri", "Discover"] },
+      { f: "contact.html", k: "contact", n: ["Contact", "Kontak", "Contact"] }
+    ];
+
+    var ICONS = ["🏝️", "🏰", "⚓", "🗺️", "👥", "🌊", "🎶", "🧭"];
+    var DON_TXT = ["💛 Faites un don", "💛 Fè yon don", "💛 Donate"];
+    var PILOT_TXT = ["Commune pilote", "Komin pilòt", "Pilot commune"];
+    var SRC_LBL = ["Sources", "Sous", "Sources"];
+    var FOOT_TXT = [
+      "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+      "© 2026 SudHorison · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
+      "© 2026 SudHorison · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
+    ];
+
+    function t(arr){ return arr ? arr[lang] : ""; }
+
+    function renderDecouvrir(){
+      var p = window.PAGE;
+      document.documentElement.lang = ["fr", "ht", "en"][lang];
+      document.title = t(p.n) + " | SudHorison — Saint-Louis-du-Sud";
+
+      var topEl = document.getElementById("top");
+      if(topEl){
+        topEl.innerHTML =
+          "<header>" +
+            "<div class=\"top\">" +
+              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorison</b><small>Portail Grand Sud</small></span></a>" +
+              "<div class=\"comm\"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>" + t(PILOT_TXT) + "</em></div>" +
+              "<div class=\"lang\">" + LN.map(function(l, i){
+                return "<button type=\"button\" class=\"" + (i === lang ? "on" : "") + "\" onclick=\"window.__setLangDec(" + i + ")\">" + l + "</button>";
+              }).join("") + "</div>" +
+              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorison\">" + t(DON_TXT) + "</a>" +
+            "</div>" +
+            "<nav>" + NAV_ITEMS.map(function(item){
+              return "<a href=\"" + item.f + "\" class=\"" + (item.k === p.k ? "on" : "") + "\">" + t(item.n) + "</a>";
+            }).join("") + "</nav>" +
+          "</header>";
+      }
+
+      var appEl = document.getElementById("app");
+      if(appEl){
+        var factsHtml = p.facts.map(function(f){
+          return "<div><b>" + f[0] + "</b><span>" + t(f[1]) + "</span></div>";
+        }).join("");
+
+        var cardsHtml = p.s.map(function(sec, idx){
+          return "<div class=\"card\"><h2><span class=\"ico\">" + (ICONS[idx] || "•") + "</span>" + t(sec[0]) + "</h2><p>" + t(sec[1]) + "</p></div>";
+        }).join("");
+
+        var sourcesHtml = "<p class=\"src\"><b>" + t(SRC_LBL) + " :</b> " + p.sources.map(function(s){
+          return "<a href=\"" + s[1] + "\" target=\"_blank\" rel=\"noopener\">" + s[0] + "</a>";
+        }).join(" · ") + "</p>";
+
+        appEl.innerHTML =
+          "<section class=\"hero\" style=\"--im:url('decouvrir-sls.jpg')\">" +
+            "<div class=\"hero-in\">" +
+              "<span class=\"chip\">📍 Saint-Louis-du-Sud · " + t(PILOT_TXT) + "</span>" +
+              "<h1>" + t(p.h) + "</h1>" +
+              "<div class=\"facts\">" + factsHtml + "</div>" +
+            "</div>" +
+          "</section>" +
+          "<div id=\"cards\" class=\"cards\">" + cardsHtml + "</div>" +
+          sourcesHtml;
+      }
+
+      var footEl = document.getElementById("foot");
+      if(footEl){
+        footEl.innerHTML = "<div class=\"copy\">" + t(FOOT_TXT) + "</div>";
+      }
+    }
+
+    window.__setLangDec = function(i){
+      lang = i;
+      try { localStorage.setItem("lang", i); } catch(e){}
+      renderDecouvrir();
+    };
+
+    renderDecouvrir();
+  })();
+  </script>
+
+  <script src="site.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/site.js';document.body.appendChild(s);}"></script>
+  <script src="app.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/app.js';document.body.appendChild(s);}"></script>
+</body>
 </html>
