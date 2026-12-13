@@ -1,82 +1,200 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Contact | Portail Grand Sud — Saint-Louis-du-Sud</title>
-  <meta name="description"
-    content="Portail Grand Sud : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
-  <meta name="theme-color" content="#0b5ed7">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Contact | SudHorison — Saint-Louis-du-Sud</title>
+  <meta name="description" content="SudHorison : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
+  <meta name="theme-color" content="#be185d">
+  <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
+  <link rel="apple-touch-icon" href="vil.jpg">
+
+  <link id="main-css" rel="stylesheet" href="style.css"
+        onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
 </head>
 
-
-<!-- Page : contact.html — contenu complet en français (les boutons FR/KR/EN le traduisent). Données : communes/saint-louis-du-sud.js -->
 <body data-page="contact" class="p-contact">
   <a class="skip" href="#app">Aller au contenu</a>
-  <div id="top">
-    <header>
-      <div class="top">
-        <a class="brand" href="index.html"><span class="mk">🌊</span><span><b>Portail Grand Sud</b><small>SudHorison</small></span></a>
-        <div class="comm"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>Commune pilote</em></div>
-        <div class="lang">
-          <button class="on" onclick="setLang(0)">FR</button><button class="" onclick="setLang(1)">KR</button><button class="" onclick="setLang(2)">EN</button>
-        </div>
-        <a class="don" target="_blank" rel="noopener" href="https://wa.me/50939045395?text=Bonjou%20Portail%20Grand%20Sud">💛 Faites un don</a>
-      </div>
-      <nav>
-        <a href="index.html" class="">🏠 Accueil</a><a href="citoyen.html" class="">🗳️ Espace Citoyen</a><a href="actualites.html" class="">📰 Actualités</a><a href="annuaire.html" class="">📒 Annuaire</a><a href="economie.html" class="">⚓ Économie</a><a href="diaspora.html" class="">🌍 Diaspora</a><a href="decouvrir.html" class="">🏝️ Découvrir</a><a href="contact.html" class="on">✉️ Contact</a>
-      </nav>
-    </header>
-  </div>
-  <main id="app">
-    <section class="hero">
-      <div class="hero-in"><span class="chip">📍 Saint-Louis-du-Sud · Commune pilote</span>
-        <h1>À propos &amp; contact — SudHorison</h1>
-      </div>
-    </section>
-    <div id="cards" class="cards">
-      <div class="card">
-        <h2><span class="ico">✍️</span>Mission, équipe et réseau de correspondants</h2>
-        <p>SudHorison est un portail citoyen indépendant dédié au Grand Sud d’Haïti, lancé avec
-          Saint-Louis-du-Sud comme commune pilote. Notre équipe réunit des rédacteurs, techniciens et
-          correspondants bénévoles dans les sections communales pour informer sans parti pris et relier la
-          commune à sa diaspora.</p>
-      </div>
-      <div class="card wide">
-        <h2><span class="ico">📩</span>Proposer une info ou devenir correspondant</h2>
-        <p>Témoignage, photo datée, fiche candidat, ajout à l’annuaire ou erreur à signaler : écrivez-nous
-          ci-dessous ou directement sur WhatsApp au +509 3904 5395.</p><label>Nom (facultatif)<input
-            id="f1"></label><label>Sujet<input id="f2"></label><label>Votre message<textarea id="f4"
-            rows="4"></textarea></label>
-        <p><button class="btn" onclick="sub(2)">Envoyer</button></p>
-        <div id="res"></div>
-      </div>
-      <div class="card">
-        <h2><span class="ico">⚖️</span>Mentions légales et confidentialité</h2>
-        <p>Les données des contributeurs servent uniquement à la vérification et à la modération éditoriale et
-          ne sont jamais revendues. Les contenus publiés restent sous la responsabilité de leurs auteurs ;
-          SudHorison se réserve le droit de retirer tout contenu contraire à sa charte de modération.</p>
-      </div>
-    </div>
-  </main>
-  <footer id="foot">
-    <div class="fg">
-      <div><b>🌊 Portail Grand Sud</b>Portail citoyen indépendant du Grand Sud d’Haïti, lancé avec
-        Saint-Louis-du-Sud comme commune pilote.</div>
-      <div>
-        <b>Navigation</b><a href="index.html">🏠 Accueil</a><a href="citoyen.html">🗳️ Espace Citoyen</a><a href="actualites.html">📰 Actualités</a><a href="annuaire.html">📒 Annuaire</a><a href="economie.html">⚓ Économie</a><a href="diaspora.html">🌍 Diaspora</a><a href="decouvrir.html">🏝️ Découvrir</a><a href="contact.html">✉️ Contact</a>
-      </div>
-      <div>
-        <b>Contact &amp; don</b><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💬 WhatsApp +509 3904 5395</a><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💛 Faites un don</a>
-      </div>
-    </div>
-    <div class="copy">© 2026 Portail Grand Sud · SudHorison</div>
-  </footer>
+  <div id="top"></div>
+  <main id="app"></main>
+  <footer id="foot"></footer>
   <noscript>Ce portail nécessite JavaScript.</noscript>
-  <script src="js/site.js"></script>
-  <script src="js/app.js"></script>
-</body>
 
+  <script>
+  window.PAGE = {
+   "k": "contact",
+   "n": ["Contact", "Kontak", "Contact"],
+   "h": [
+    "À propos & contact — SudHorison",
+    "Sou nou & kontak — SudHorison",
+    "About & contact — SudHorison"
+   ],
+   "s": [
+    [
+     ["Mission, équipe et réseau de correspondants", "Misyon, ekip ak rezo korespondan", "Mission, team & correspondent network"],
+     [
+      "SudHorison est un portail citoyen indépendant dédié au Grand Sud d’Haïti, lancé avec Saint-Louis-du-Sud comme commune pilote. Notre équipe réunit des rédacteurs, techniciens et correspondants bénévoles dans les sections communales pour informer sans parti pris et relier la commune à sa diaspora.",
+      "SudHorison se yon pòtay sitwayen endepandan ki dedye a Gran Sid Ayiti, ki lanse ak Sen Lwi di Sid kòm premye komin pilòt. Ekip nou an reyini redaktè, teknisyen ak korespondan volontè nan seksyon kominal yo pou enfòme san patipri epi konekte komin nan ak dyaspora li.",
+      "SudHorison is an independent citizen portal dedicated to Haiti’s Grand Sud, launched with Saint-Louis-du-Sud as its pilot commune. Our team brings together editors, technicians, and volunteer correspondents across the communal sections to inform impartially and connect the commune with its diaspora."
+     ]
+    ],
+    [
+     ["Proposer une info ou devenir correspondant", "Pwopoze yon enfòmasyon oswa vin korespondan", "Submit news or become a correspondent"],
+     [
+      "Témoignage, photo datée, fiche candidat, ajout à l’annuaire ou erreur à signaler : écrivez-nous ci-dessous ou directement sur WhatsApp au +509 3904 5395.",
+      "Temwayaj, foto ki gen dat, fich kandida, ajoute nan anyè oswa erè pou siyale : ekri nou anba a oswa dirèkteman sou WhatsApp nan +509 3904 5395.",
+      "Testimony, dated photo, candidate profile, directory listing, or error report: write below or directly on WhatsApp at +509 3904 5395."
+     ],
+     "form2"
+    ],
+    [
+     ["Mentions légales et confidentialité", "Mansyon legal ak konfidansyalite", "Legal & privacy"],
+     [
+      "Les données des contributeurs servent uniquement à la vérification et à la modération éditoriale et ne sont jamais revendues. Les contenus publiés restent sous la responsabilité de leurs auteurs ; SudHorison se réserve le droit de retirer tout contenu contraire à sa charte de modération.",
+      "Done kontribitè yo sèvi sèlman pou verifikasyon ak moderasyon editoryal e yo pa janm vann yo. Kontni ki pibliye yo rete anba responsablite otè yo ; SudHorison gen dwa retire tout kontni ki pa respekte chat moderasyon li.",
+      "Contributors’ data is used solely for editorial verification and moderation and is never resold. Published content remains the responsibility of its authors; SudHorison reserves the right to remove any content violating its moderation charter."
+     ]
+    ]
+   ]
+  };
+
+  (function(){
+    var fallbackFav = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg";
+    var probe = new Image();
+    probe.src = "vil.jpg";
+    probe.onerror = function(){
+      var subProbe = new Image();
+      subProbe.src = "img/vil.jpg";
+      subProbe.onload = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = "img/vil.jpg";
+      };
+      subProbe.onerror = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = fallbackFav;
+      };
+    };
+
+    var LN = ["FR", "KR", "EN"];
+    var lang = 0;
+    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+
+    var NAV_ITEMS = [
+      { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
+      { f: "citoyen.html", k: "citoyen", n: ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"] },
+      { f: "actualites.html", k: "actualites", n: ["Actualités", "Nouvèl", "News"] },
+      { f: "annuaire.html", k: "annuaire", n: ["Annuaire", "Anyè", "Directory"] },
+      { f: "economie.html", k: "economie", n: ["Économie", "Ekonomi", "Economy"] },
+      { f: "diaspora.html", k: "diaspora", n: ["Diaspora", "Dyaspora", "Diaspora"] },
+      { f: "decouvrir.html", k: "decouvrir", n: ["Découvrir", "Dekouvri", "Discover"] },
+      { f: "contact.html", k: "contact", n: ["Contact", "Kontak", "Contact"] }
+    ];
+
+    var TXT = {
+      nm: ["Nom (facultatif)", "Non (si ou vle)", "Name (optional)"],
+      sub: ["Sujet", "Sijè", "Subject"],
+      msg: ["Votre message", "Mesaj ou", "Your message"],
+      send: ["Envoyer", "Voye", "Send"],
+      ok: ["Merci ! Votre message est prêt à être envoyé pour vérification.", "Mèsi ! Mesaj ou pare pou voye pou verifikasyon.", "Thank you! Your message is ready to send for review."],
+      wa: ["Envoyer sur WhatsApp →", "Voye sou WhatsApp →", "Send via WhatsApp →"],
+      don: ["💛 Faites un don", "💛 Fè yon don", "💛 Donate"],
+      pilot: ["Commune pilote", "Komin pilòt", "Pilot commune"],
+      foot: [
+        "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+        "© 2026 SudHorison · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
+        "© 2026 SudHorison · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
+      ]
+    };
+
+    var ICONS = ["✍️", "📩", "⚖️"];
+
+    function t(arr){ return arr ? arr[lang] : ""; }
+
+    function renderForm2(){
+      return (
+        "<label>" + t(TXT.nm) + "<input id=\"f1\"></label>" +
+        "<label>" + t(TXT.sub) + "<input id=\"f2\"></label>" +
+        "<label>" + t(TXT.msg) + "<textarea id=\"f4\" rows=\"4\"></textarea></label>" +
+        "<p><button type=\"button\" class=\"btn\" onclick=\"window.__subContact()\">" + t(TXT.send) + "</button></p>" +
+        "<div id=\"res\"></div>"
+      );
+    }
+
+    window.__subContact = function(){
+      var msgEl = document.getElementById("f4");
+      var resEl = document.getElementById("res");
+      if(!msgEl || !resEl) return;
+      var val = msgEl.value.trim();
+      if(!val){ msgEl.focus(); return; }
+      var nmVal = (document.getElementById("f1") && document.getElementById("f1").value.trim()) || "";
+      var subVal = (document.getElementById("f2") && document.getElementById("f2").value.trim()) || "";
+      var text = "[SudHorison - Contact Saint-Louis-du-Sud] " + nmVal + " | " + subVal + " | " + val;
+      resEl.innerHTML =
+        "<div class=\"ok\">" + t(TXT.ok) + "<br>" +
+        "<a target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=" + encodeURIComponent(text) + "\">" + t(TXT.wa) + "</a></div>";
+    };
+
+    function renderContact(){
+      var p = window.PAGE;
+      document.documentElement.lang = ["fr", "ht", "en"][lang];
+      document.title = t(p.n) + " | SudHorison — Saint-Louis-du-Sud";
+
+      var topEl = document.getElementById("top");
+      if(topEl){
+        topEl.innerHTML =
+          "<header>" +
+            "<div class=\"top\">" +
+              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorison</b><small>Portail Grand Sud</small></span></a>" +
+              "<div class=\"comm\"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>" + t(TXT.pilot) + "</em></div>" +
+              "<div class=\"lang\">" + LN.map(function(l, i){
+                return "<button type=\"button\" class=\"" + (i === lang ? "on" : "") + "\" onclick=\"window.__setLangCon(" + i + ")\">" + l + "</button>";
+              }).join("") + "</div>" +
+              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorison\">" + t(TXT.don) + "</a>" +
+            "</div>" +
+            "<nav>" + NAV_ITEMS.map(function(item){
+              return "<a href=\"" + item.f + "\" class=\"" + (item.k === p.k ? "on" : "") + "\">" + t(item.n) + "</a>";
+            }).join("") + "</nav>" +
+          "</header>";
+      }
+
+      var appEl = document.getElementById("app");
+      if(appEl){
+        var cardsHtml = p.s.map(function(sec, idx){
+          var kind = sec[2];
+          var body = sec[1] ? "<p>" + t(sec[1]) + "</p>" : "";
+          if(kind === "form2") body += renderForm2();
+          return "<div class=\"card" + (kind ? " wide" : "") + "\"><h2><span class=\"ico\">" + (ICONS[idx] || "•") + "</span>" + t(sec[0]) + "</h2>" + body + "</div>";
+        }).join("");
+
+        appEl.innerHTML =
+          "<section class=\"hero\" style=\"--im:url('contact-sls.jpg')\">" +
+            "<div class=\"hero-in\">" +
+              "<span class=\"chip\">📍 Saint-Louis-du-Sud · " + t(TXT.pilot) + "</span>" +
+              "<h1>" + t(p.h) + "</h1>" +
+            "</div>" +
+          "</section>" +
+          "<div id=\"cards\" class=\"cards\">" + cardsHtml + "</div>";
+      }
+
+      var footEl = document.getElementById("foot");
+      if(footEl){
+        footEl.innerHTML = "<div class=\"copy\">" + t(TXT.foot) + "</div>";
+      }
+    }
+
+    window.__setLangCon = function(i){
+      lang = i;
+      try { localStorage.setItem("lang", i); } catch(e){}
+      renderContact();
+    };
+
+    renderContact();
+  })();
+  </script>
+
+  <script src="site.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/site.js';document.body.appendChild(s);}"></script>
+  <script src="app.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/app.js';document.body.appendChild(s);}"></script>
+</body>
 </html>
