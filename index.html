@@ -10,7 +10,6 @@
   <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/960px-Paysage_Saint-Louis-du-Sud.jpg">
   <link rel="icon" type="image/jpeg" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg">
 
-  <!-- Chaje style.css nan rasin lan dabò, epi css/style.css si li nan sou-dosye -->
   <link id="main-css" rel="stylesheet" href="style.css"
         onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
 
@@ -22,6 +21,11 @@
     .banner-landmark figure{margin:0;position:relative;border-radius:16px;overflow:hidden;height:210px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
     .banner-landmark img{width:100%;height:100%;object-fit:cover;display:block}
     .banner-landmark figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(15,23,42,.85));color:#fff;padding:24px 16px 12px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+    .page-head{max-width:1120px;margin:18px auto 0;padding:0 16px}
+    .page-head .box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;box-shadow:var(--sh)}
+    .page-head h1{margin:0 0 12px;font-size:clamp(22px,4vw,34px);line-height:1.2}
+    body.p-accueil main{margin-top:16px}
+    .quick-row{display:flex;gap:10px;flex-wrap:wrap}
   </style>
 </head>
 <body class="p-accueil">
@@ -29,7 +33,7 @@
     <div class="top">
       <div class="logo">🌊 SudHorison <span style="font-weight:500;font-size:13px;opacity:.85">| Saint-Louis-du-Sud</span></div>
       <div class="lang" id="lang"></div>
-      <a class="don" id="don" target="_blank" rel="noopener" href="https://wa.me/50939045395?text=Bonjou%20SudHorison"></a>
+      <a class="don" id="don" target="_blank" rel="noopener" href="https://wa.me/50939045395?text=Bonjou%20SudHorison">💛 Faites un don</a>
     </div>
     <div class="commune-bar">
       <div class="inner">
@@ -50,7 +54,6 @@
     <nav id="nav"></nav>
   </header>
 
-  <!-- Photo emblématique libre de droits (Wikimedia Commons) -->
   <section class="banner-landmark">
     <figure>
       <img src="vil.jpg"
@@ -63,18 +66,17 @@
     </figure>
   </section>
 
-  <main id="app"></main>
+  <section class="page-head">
+    <div class="box" id="hero-title"></div>
+  </section>
+
+  <main id="app" class="cards"></main>
   <footer id="foot"></footer>
 
-  <!-- Contenu de la page 1 : Accueil (français, créole, anglais) -->
   <script>
   window.PAGE = {
    "k": "accueil",
-   "n": [
-    "Accueil",
-    "Akèy",
-    "Home"
-   ],
+   "n": ["Accueil", "Akèy", "Home"],
    "h": [
     "Le portail citoyen du Grand Sud : informé, uni, acteur du développement.",
     "Pòtay sitwayen Gran Sid : enfòme, ini, aktè devlopman.",
@@ -82,11 +84,7 @@
    ],
    "s": [
     [
-     [
-      "Alertes & Numéros d'urgence",
-      "Alèt & Nimewo Ijans",
-      "Alerts & Emergency Numbers"
-     ],
+     ["Alertes & Numéros d'urgence", "Alèt & Nimewo Ijans", "Alerts & Emergency Numbers"],
      [
       "Centre de Santé de Saint-Louis-du-Sud (Rue J.J. Dessalines) : +509 3742-5058 / +509 4260-9840 • Police Nationale (PNH) : 114 • Ambulance (CAN) : 115 • Vigilance météo : normale.",
       "Sant Sante Sen Lwi di Sid (Ri J.J. Desalin) : +509 3742-5058 / +509 4260-9840 • Lapolis Nasyonal (PNH) : 114 • Anbilans (CAN) : 115 • Vijilans meteyo : nòmal.",
@@ -94,11 +92,7 @@
      ]
     ],
     [
-     [
-      "À la une — Saint-Louis-du-Sud",
-      "Nan manchèt — Sen Lwi di Sid",
-      "Headlines — Saint-Louis-du-Sud"
-     ],
+     ["À la une — Saint-Louis-du-Sud", "Nan manchèt — Sen Lwi di Sid", "Headlines — Saint-Louis-du-Sud"],
      [
       "Suivi de la Route Nationale #2, préparatifs de la fête patronale (Saint Louis Roi de France, 25 août) et campagnes de santé communautaire. [Espace évolutif : ajoutez vos dernières dépêches dans Actualités].",
       "Swivi Wout Nasyonal #2, preparasyon fèt patwonal la (Saint Louis Roi de France, 25 out) ak kanpay sante kominotè. [Espas evolitif : ajoute dènye nouvèl yo nan paj Nouvèl la].",
@@ -106,29 +100,117 @@
      ]
     ],
     [
-     [
-      "Baromètre citoyen : top 3",
-      "Baromèt sitwayen : top 3",
-      "Citizen barometer: top 3"
-     ],
+     ["Baromètre citoyen : top 3", "Baromèt sitwayen : top 3", "Citizen barometer: top 3"],
      0,
      "bar3"
     ],
     [
-     [
-      "Accès rapides",
-      "Aksè rapid",
-      "Quick access"
-     ],
+     ["Accès rapides", "Aksè rapid", "Quick access"],
      0,
      "quick"
     ]
    ]
   };
-  </script>
 
-  <!-- Chaje app.js nan rasin lan dabò, epi js/app.js si li nan sou-dosye -->
-  <script id="main-js" src="app.js"
-          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/app.js';document.body.appendChild(s);}"></script>
+  (function(){
+    var LN = ["FR", "KR", "EN"];
+    var lang = 0;
+    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+
+    var NAV_ITEMS = [
+      { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
+      { f: "citoyen.html", k: "citoyen", n: ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"] },
+      { f: "actualites.html", k: "actualites", n: ["Actualités", "Nouvèl", "News"] },
+      { f: "annuaire.html", k: "annuaire", n: ["Annuaire", "Anyè", "Directory"] },
+      { f: "economie.html", k: "economie", n: ["Économie", "Ekonomi", "Economy"] },
+      { f: "diaspora.html", k: "diaspora", n: ["Diaspora", "Dyaspora", "Diaspora"] },
+      { f: "decouvrir.html", k: "decouvrir", n: ["Découvrir", "Dekouvri", "Discover"] },
+      { f: "contact.html", k: "contact", n: ["Contact", "Kontak", "Contact"] }
+    ];
+
+    var BAR_DATA = [
+      [["Routes", "Wout", "Roads"], 82],
+      [["Santé", "Sante", "Health"], 74],
+      [["Pêche", "Lapèch", "Fishing"], 61],
+      [["Eau potable", "Dlo potab", "Drinking water"], 55],
+      [["Éducation", "Edikasyon", "Education"], 48]
+    ];
+
+    var DON_TXT = ["💛 Faites un don", "💛 Fè yon don", "💛 Donate"];
+    var GO_TXT = ["Espace citoyen électoral →", "Espas sitwayen elektoral →", "Citizen electoral space →"];
+    var FOOT_TXT = [
+      "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+      "© 2026 SudHorison · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
+      "© 2026 SudHorison · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
+    ];
+
+    function t(arr){ return arr ? arr[lang] : ""; }
+
+    function renderPage(){
+      var p = window.PAGE;
+      document.documentElement.lang = ["fr", "ht", "en"][lang];
+      var donEl = document.getElementById("don");
+      if(donEl) donEl.textContent = t(DON_TXT);
+
+      var langEl = document.getElementById("lang");
+      if(langEl){
+        langEl.innerHTML = LN.map(function(l, i){
+          return '<button type="button" class="' + (i === lang ? "on" : "") + '" onclick="window.__setLang(' + i + ')">' + l + '</button>';
+        }).join("");
+      }
+
+      var navEl = document.getElementById("nav");
+      if(navEl){
+        navEl.innerHTML = NAV_ITEMS.map(function(item, idx){
+          return '<a href="' + item.f + '" class="' + (item.k === p.k ? "on" : "") + '">' + (idx + 1) + '. ' + t(item.n) + '</a>';
+        }).join("");
+      }
+
+      var heroEl = document.getElementById("hero-title");
+      if(heroEl){
+        heroEl.innerHTML = '<h1>' + t(p.h) + '</h1><a class="btn" href="citoyen.html">' + t(GO_TXT) + '</a>';
+      }
+
+      var appEl = document.getElementById("app");
+      if(appEl){
+        appEl.innerHTML = p.s.map(function(sec, idx){
+          var title = t(sec[0]);
+          var desc = sec[1] ? '<p>' + t(sec[1]) + '</p>' : '';
+          var kind = sec[2];
+          var extra = '';
+
+          if(kind === "bar3" || kind === "bars"){
+            var count = kind === "bar3" ? 3 : 5;
+            extra = BAR_DATA.slice(0, count).map(function(b){
+              return '<div class="bar"><span>' + t(b[0]) + ' — ' + b[1] + '%</span><div><i style="width:' + b[1] + '%"></i></div></div>';
+            }).join("");
+          } else if(kind === "quick"){
+            extra = '<div class="quick-row">' +
+              '<a class="btn" href="annuaire.html">🚑 ' + ["Urgences", "Ijans", "Emergency"][lang] + '</a>' +
+              '<a class="btn" href="annuaire.html">📒 ' + ["Annuaire", "Anyè", "Directory"][lang] + '</a>' +
+              '<a class="btn" href="decouvrir.html">🏰 ' + ["Découvrir", "Dekouvri", "Discover"][lang] + '</a>' +
+              '<a class="btn" href="contact.html">✉️ ' + ["Contribuer", "Kontribye", "Contribute"][lang] + '</a>' +
+            '</div>';
+          }
+
+          return '<article class="card"><h2><span class="ico">' + (idx + 1) + '</span>' + title + '</h2>' + desc + extra + '</article>';
+        }).join("");
+      }
+
+      var footEl = document.getElementById("foot");
+      if(footEl){
+        footEl.innerHTML = '<div class="copy">' + t(FOOT_TXT) + '</div>';
+      }
+    }
+
+    window.__setLang = function(i){
+      lang = i;
+      try { localStorage.setItem("lang", i); } catch(e){}
+      renderPage();
+    };
+
+    renderPage();
+  })();
+  </script>
 </body>
 </html>
