@@ -253,4 +253,33 @@
 
         appEl.innerHTML =
           "<section class=\"hero\" style=\"--im:url('citoyen-sls.jpg')\">" +
-            "<div class=\"hero
+            "<div class=\"hero-in\">" +
+              "<span class=\"chip\">📍 Saint-Louis-du-Sud · " + t(TXT.pilot) + "</span>" +
+              "<h1>" + t(p.h) + "</h1>" +
+            "</div>" +
+          "</section>" +
+          "<div id=\"cards\" class=\"cards\">" + cardsHtml + "</div>";
+      }
+
+      var footEl = document.getElementById("foot");
+      if(footEl){
+        footEl.innerHTML = "<div class=\"copy\">" + t(TXT.foot) + "</div>";
+      }
+    }
+
+    window.__setLangCit = function(i){
+      lang = i;
+      try { localStorage.setItem("lang", i); } catch(e){}
+      renderCitoyen();
+    };
+
+    renderCitoyen();
+  })();
+  </script>
+
+  <script src="site.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/site.js';document.body.appendChild(s);}"></script>
+  <script src="app.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/app.js';document.body.appendChild(s);}"></script>
+</body>
+</html>
