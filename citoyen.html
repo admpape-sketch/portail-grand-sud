@@ -6,9 +6,7 @@
   <title>Espace Citoyen | SudHorison — Saint-Louis-du-Sud</title>
   <meta name="description" content="SudHorison : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
   <meta name="theme-color" content="#b42318">
-  <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
-  <link rel="apple-touch-icon" href="vil.jpg">
-
+  <link id="fav-icon" rel="icon" type="image/jpeg" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg">
   <link id="main-css" rel="stylesheet" href="style.css"
         onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
 </head>
@@ -21,77 +19,11 @@
   <noscript>Ce portail nécessite JavaScript.</noscript>
 
   <script>
-  window.PAGE = {
-   "k": "citoyen",
-   "n": ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"],
-   "h": [
-    "Espace Citoyen & Élections : vos attentes, leurs engagements.",
-    "Espas Sitwayen & Eleksyon : atant ou yo, angajman yo.",
-    "Citizen Space & Elections: your expectations, their commitments."
-   ],
-   "s": [
-    [
-     ["Vos attentes par section communale", "Atant ou yo pa seksyon kominal", "Your expectations by communal section"],
-     [
-      "Précisez votre quartier ou section (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). Le questionnaire prend moins de deux minutes.",
-      "Presize katye oswa seksyon w lan (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). Kesyonè a pran mwens pase de minit.",
-      "Specify your neighborhood or section (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). The survey takes under two minutes."
-     ],
-     "form"
-    ],
-    [
-     ["Mur des doléances validées", "Mi dola ki valide", "Validated grievances wall"],
-     0,
-     "wall"
-    ],
-    [
-     ["Baromètre des priorités", "Baromèt priyorite yo", "Priorities barometer"],
-     [
-      "Besoins les plus cités par les citoyens (eau potable, routes agricoles, électrification, centres de santé, assainissement).",
-      "Bezwen sitwayen yo site plis (dlo potab, wout agrikòl, elektrisite, sant sante, asenisman).",
-      "Needs most cited by citizens (drinking water, farm roads, electrification, health centers, sanitation)."
-     ],
-     "bars"
-    ],
-    [
-     ["Espace Candidats (neutre & évolutif)", "Espas Kandida yo (net & evolitif)", "Candidates Space (neutral & evolving)"],
-     [
-      "Chaque candidat déclaré (Mairie, CASEC, ASEC, Députation) dispose d’une fiche identique : parcours, programme en 5 points et réponses aux attentes des citoyens.",
-      "Chak kandida ki deklare (Meri, CASEC, ASEC, Depitasyon) gen yon fich idantik : pakou, pwogram an 5 pwen ak repons a atant sitwayen yo.",
-      "Each declared candidate (Mayor, CASEC, ASEC, Deputy) has an identical profile: background, 5-point platform, and responses to citizen expectations."
-     ]
-    ],
-    [
-     ["Charte de modération", "Chat moderasyon", "Moderation charter"],
-     [
-      "1. Respect : aucune insulte, menace ou discours de haine. 2. Neutralité : SudHorison ne soutient aucun candidat ni parti. 3. Vérité : pas de rumeur ; les faits non vérifiés sont refusés. 4. Vie privée : pas de noms de particuliers ni de numéros personnels. 5. Utilité : un message = une attente claire. Publication sous 48 h après vérification.",
-      "1. Respè : okenn ensilt, menas oswa diskou rayisab. 2. Netralite : SudHorison pa sipòte okenn kandida ni okenn pati. 3. Laverite : pa gen rimè ; enfòmasyon ki pa verifye refize. 4. Vi prive : pa gen non moun prive ni nimewo pèsonèl. 5. Itilite : yon mesaj = yon atant klè. Piblikasyon anba 48 èdtan apre verifikasyon.",
-      "1. Respect: no insults, threats, or hate speech. 2. Neutrality: SudHorison endorses no candidate or party. 3. Truth: no rumors; unverified claims are rejected. 4. Privacy: no private individuals' names or personal phone numbers. 5. Clarity: one message = one clear expectation. Published within 48 hours after verification."
-     ]
-    ]
-   ]
-  };
-
   (function(){
-    var fallbackFav = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg";
-    var probe = new Image();
-    probe.src = "vil.jpg";
-    probe.onerror = function(){
-      var subProbe = new Image();
-      subProbe.src = "img/vil.jpg";
-      subProbe.onload = function(){
-        var fav = document.getElementById("fav-icon");
-        if(fav) fav.href = "img/vil.jpg";
-      };
-      subProbe.onerror = function(){
-        var fav = document.getElementById("fav-icon");
-        if(fav) fav.href = fallbackFav;
-      };
-    };
-
     var LN = ["FR", "KR", "EN"];
     var lang = 0;
-    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+    try { lang = parseInt(localStorage.getItem("lang"), 10) || 0; } catch(e){}
+    if(lang < 0 || lang > 2) lang = 0;
 
     var NAV_ITEMS = [
       { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
@@ -103,6 +35,57 @@
       { f: "decouvrir.html", k: "decouvrir", n: ["Découvrir", "Dekouvri", "Discover"] },
       { f: "contact.html", k: "contact", n: ["Contact", "Kontak", "Contact"] }
     ];
+
+    var PAGE_DATA = {
+      k: "citoyen",
+      n: ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"],
+      h: [
+        "Espace Citoyen & Élections : vos attentes, leurs engagements.",
+        "Espas Sitwayen & Eleksyon : atant ou yo, angajman yo.",
+        "Citizen Space & Elections: your expectations, their commitments."
+      ],
+      s: [
+        [
+          ["Vos attentes par section communale", "Atant ou yo pa seksyon kominal", "Your expectations by communal section"],
+          [
+            "Précisez votre quartier ou section (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). Le questionnaire prend moins de deux minutes.",
+            "Presize katye oswa seksyon w lan (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). Kesyonè a pran mwens pase de minit.",
+            "Specify your neighborhood or section (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). The survey takes under two minutes."
+          ],
+          "form"
+        ],
+        [
+          ["Mur des doléances validées", "Mi dola ki valide", "Validated grievances wall"],
+          0,
+          "wall"
+        ],
+        [
+          ["Baromètre des priorités", "Baromèt priyorite yo", "Priorities barometer"],
+          [
+            "Besoins les plus cités par les citoyens (eau potable, routes agricoles, électrification, centres de santé, assainissement).",
+            "Bezwen sitwayen yo site plis (dlo potab, wout agrikòl, elektrisite, sant sante, asenisman).",
+            "Needs most cited by citizens (drinking water, farm roads, electrification, health centers, sanitation)."
+          ],
+          "bars"
+        ],
+        [
+          ["Espace Candidats (neutre & évolutif)", "Espas Kandida yo (net & evolitif)", "Candidates Space (neutral & evolving)"],
+          [
+            "Chaque candidat déclaré (Mairie, CASEC, ASEC, Députation) dispose d’une fiche identique : parcours, programme en 5 points et réponses aux attentes des citoyens.",
+            "Chak kandida ki deklare (Meri, CASEC, ASEC, Depitasyon) gen yon fich idantik : pakou, pwogram an 5 pwen ak repons a atant sitwayen yo.",
+            "Each declared candidate (Mayor, CASEC, ASEC, Deputy) has an identical profile: background, 5-point platform, and responses to citizen expectations."
+          ]
+        ],
+        [
+          ["Charte de modération", "Chat moderasyon", "Moderation charter"],
+          [
+            "1. Respect : aucune insulte, menace ou discours de haine. 2. Neutralité : SudHorison ne soutient aucun candidat ni parti. 3. Vérité : pas de rumeur ; les faits non vérifiés sont refusés. 4. Vie privée : pas de noms de particuliers ni de numéros personnels. 5. Utilité : un message = une attente claire. Publication sous 48 h après vérification.",
+            "1. Respè : okenn ensilt, menas oswa diskou rayisab. 2. Netralite : SudHorison pa sipòte okenn kandida ni okenn pati. 3. Laverite : pa gen rimè ; enfòmasyon ki pa verifye refize. 4. Vi prive : pa gen non moun prive ni nimewo pèsonèl. 5. Itilite : yon mesaj = yon atant klè. Piblikasyon anba 48 èdtan apre verifikasyon.",
+            "1. Respect: no insults, threats, or hate speech. 2. Neutrality: SudHorison endorses no candidate or party. 3. Truth: no rumors; unverified claims are rejected. 4. Privacy: no private individuals' names or personal phone numbers. 5. Clarity: one message = one clear expectation. Published within 48 hours after verification."
+          ]
+        ]
+      ]
+    };
 
     var SECTIONS = [
       ["Centre-ville", "Sant vil", "Town Center"],
@@ -207,10 +190,9 @@
         "<a target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=" + encodeURIComponent(text) + "\">" + t(TXT.wa) + "</a></div>";
     };
 
-    function renderCitoyen(){
-      var p = window.PAGE;
+    function renderAll(){
       document.documentElement.lang = ["fr", "ht", "en"][lang];
-      document.title = t(p.n) + " | SudHorison — Saint-Louis-du-Sud";
+      document.title = t(PAGE_DATA.n) + " | SudHorison — Saint-Louis-du-Sud";
 
       var topEl = document.getElementById("top");
       if(topEl){
@@ -225,14 +207,14 @@
               "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorison\">" + t(TXT.don) + "</a>" +
             "</div>" +
             "<nav>" + NAV_ITEMS.map(function(item){
-              return "<a href=\"" + item.f + "\" class=\"" + (item.k === p.k ? "on" : "") + "\">" + t(item.n) + "</a>";
+              return "<a href=\"" + item.f + "\" class=\"" + (item.k === PAGE_DATA.k ? "on" : "") + "\">" + t(item.n) + "</a>";
             }).join("") + "</nav>" +
           "</header>";
       }
 
       var appEl = document.getElementById("app");
       if(appEl){
-        var cardsHtml = p.s.map(function(sec, idx){
+        var cardsHtml = PAGE_DATA.s.map(function(sec, idx){
           var kind = sec[2];
           var body = sec[1] ? "<p>" + t(sec[1]) + "</p>" : "";
 
@@ -242,7 +224,7 @@
             body += "<p><small>" + t(TXT.ex) + "</small></p>" + WALL.map(function(w){
               return "<blockquote>" + t(w[0]) + "<br><small>" + w[1] + "</small></blockquote>";
             }).join("");
-          } else if(kind === "bars"){
+          } else if(kind la === "bars"){
             body += BARS.map(function(b){
               return "<div class=\"bar\"><span>" + t(b[0]) + " — " + b[1] + "%</span><div><i style=\"width:" + b[1] + "%\"></i></div></div>";
             }).join("") + "<p><small>" + t(TXT.demo) + "</small></p>";
@@ -255,7 +237,7 @@
           "<section class=\"hero\" style=\"--im:url('citoyen-sls.jpg')\">" +
             "<div class=\"hero-in\">" +
               "<span class=\"chip\">📍 Saint-Louis-du-Sud · " + t(TXT.pilot) + "</span>" +
-              "<h1>" + t(p.h) + "</h1>" +
+              "<h1>" + t(PAGE_DATA.h) + "</h1>" +
             "</div>" +
           "</section>" +
           "<div id=\"cards\" class=\"cards\">" + cardsHtml + "</div>";
@@ -270,16 +252,15 @@
     window.__setLangCit = function(i){
       lang = i;
       try { localStorage.setItem("lang", i); } catch(e){}
-      renderCitoyen();
+      renderAll();
     };
 
-    renderCitoyen();
+    if(document.readyState === "loading"){
+      document.addEventListener("DOMContentLoaded", renderAll);
+    } else {
+      renderAll();
+    }
   })();
   </script>
-
-  <script src="site.js"
-          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/site.js';document.body.appendChild(s);}"></script>
-  <script src="app.js"
-          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/app.js';document.body.appendChild(s);}"></script>
 </body>
 </html>
