@@ -8,7 +8,11 @@
   <meta property="og:title" content="SudHorison — Portail Citoyen du Grand Sud">
   <meta property="og:description" content="Informé, uni, acteur du développement à Saint-Louis-du-Sud et dans le Grand Sud.">
   <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/960px-Paysage_Saint-Louis-du-Sud.jpg">
-  <link rel="icon" type="image/jpeg" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg">
+
+  <!-- Favicon SudHorison (lokal dabò, epi sekou otomatik) -->
+  <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
+  <link id="fav-shortcut" rel="shortcut icon" type="image/jpeg" href="vil.jpg">
+  <link id="fav-apple" rel="apple-touch-icon" href="vil.jpg">
 
   <link id="main-css" rel="stylesheet" href="style.css"
         onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
@@ -113,6 +117,22 @@
   };
 
   (function(){
+    var fallbackFav = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg";
+    function setFavHref(url){
+      ["fav-icon", "fav-shortcut", "fav-apple"].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.href = url;
+      });
+    }
+    var probe = new Image();
+    probe.src = "vil.jpg";
+    probe.onerror = function(){
+      var subProbe = new Image();
+      subProbe.src = "img/vil.jpg";
+      subProbe.onload = function(){ setFavHref("img/vil.jpg"); };
+      subProbe.onerror = function(){ setFavHref(fallbackFav); };
+    };
+
     var LN = ["FR", "KR", "EN"];
     var lang = 0;
     try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
