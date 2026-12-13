@@ -1,0 +1,13 @@
+PORTAIL GRAND SUD - mode d'emploi
+Ouvrir index.html (ou Live Server dans VS Code).
+
+AJOUTER UNE COMMUNE
+1. Copiez communes/_modele.js vers communes/aquin.js (exemple).
+2. Dans ce fichier, remplacez COMMUNES["ID"] par COMMUNES["aquin"] et remplissez les textes.
+3. Dans js/site.js, ajoutez "aquin" dans la liste SITE.communes.
+Le sélecteur de commune apparaît alors tout seul en haut du site.
+
+MODIFIER LE TEXTE
+- Pages d'une commune : communes/NOM.js (section "pages")
+- Page Contact (commune à toutes) et boutons : js/site.js
+- Couleurs de chaque page : css/style.css (body.p-NOM)
