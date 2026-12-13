@@ -1,119 +1,256 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Espace Citoyen | Portail Grand Sud — Saint-Louis-du-Sud</title>
-  <meta name="description"
-    content="Portail Grand Sud : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
-  <meta name="theme-color" content="#0b5ed7">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Espace Citoyen | SudHorison — Saint-Louis-du-Sud</title>
+  <meta name="description" content="SudHorison : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
+  <meta name="theme-color" content="#b42318">
+  <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
+  <link rel="apple-touch-icon" href="vil.jpg">
+
+  <link id="main-css" rel="stylesheet" href="style.css"
+        onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
 </head>
 
-
-<!-- Page : citoyen.html — contenu complet en français (les boutons FR/KR/EN le traduisent). Données : communes/saint-louis-du-sud.js -->
 <body data-page="citoyen" class="p-citoyen">
   <a class="skip" href="#app">Aller au contenu</a>
-  <div id="top">
-    <header>
-      <div class="top">
-        <a class="brand" href="index.html"><span class="mk">🌊</span><span><b>Portail Grand Sud</b><small>SudHorison</small></span></a>
-        <div class="comm"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>Commune pilote</em></div>
-        <div class="lang">
-          <button class="on" onclick="setLang(0)">FR</button><button class="" onclick="setLang(1)">KR</button><button class="" onclick="setLang(2)">EN</button>
-        </div>
-        <a class="don" target="_blank" rel="noopener" href="https://wa.me/50939045395?text=Bonjou%20Portail%20Grand%20Sud">💛 Faites un don</a>
-      </div>
-      <nav>
-        <a href="index.html" class="">🏠 Accueil</a><a href="citoyen.html" class="on">🗳️ Espace Citoyen</a><a href="actualites.html" class="">📰 Actualités</a><a href="annuaire.html" class="">📒 Annuaire</a><a href="economie.html" class="">⚓ Économie</a><a href="diaspora.html" class="">🌍 Diaspora</a><a href="decouvrir.html" class="">🏝️ Découvrir</a><a href="contact.html" class="">✉️ Contact</a>
-      </nav>
-    </header>
-  </div>
-  <main id="app">
-    <section class="hero" style="--im:url('img/citoyen-sls.jpg')">
-      <div class="hero-in"><span class="chip">📍 Saint-Louis-du-Sud · Commune pilote</span>
-        <h1>Espace Citoyen &amp; Élections : vos attentes, leurs engagements.</h1>
-      </div>
-    </section>
-    <div id="cards" class="cards">
-      <div class="card wide">
-        <h2><span class="ico">📝</span>Vos attentes par section communale</h2>
-        <p>Précisez votre quartier ou section (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais,
-          Sucrerie-Henri, Solon, Cherette, Corail-Henri). Le questionnaire prend moins de deux minutes.</p>
-        <label>Section communale<select id="f1"><option>Centre-ville</option><option>Grand-Fonds</option>
-            <option>Baie-Dumesle</option><option>Grenodière</option><option>Zanglais</option>
-            <option>Sucrerie-Henri</option><option>Solon</option><option>Cherette</option>
-            <option>Corail-Henri</option></select></label><label>Poste visé<select id="f2">
-            <option>Maire</option><option>CASEC / ASEC</option><option>Député</option><option>Autre</option>
-            </select></label><label>Thème prioritaire<select id="f3"><option>Routes</option>
-            <option>Santé</option><option>Pêche</option><option>Eau potable</option><option>Éducation</option>
-            </select></label><label>Votre message<textarea id="f4" rows="4"></textarea></label>
-        <p><button class="btn" onclick="sub(1)">Envoyer</button></p>
-        <div id="res"></div>
-      </div>
-      <div class="card wide">
-        <h2><span class="ico">💬</span>Mur des doléances validées</h2>
-        <p><small>Exemples de doléances validées (démonstration)</small></p>
-        <blockquote>Réparer la route vers le littoral : les pêcheurs perdent des heures chaque
-          semaine.<br><small>Routes · Baie-Dumesle / Littoral</small></blockquote>
-        <blockquote>Un centre de santé ouvert la nuit pour les
-          urgences.<br><small>Santé · Centre-ville</small></blockquote>
-        <blockquote>De la glace et un point de stockage pour la
-          pêche.<br><small>Pêche · Zanglais / Littoral</small></blockquote>
-      </div>
-      <div class="card wide">
-        <h2><span class="ico">📊</span>Baromètre des priorités</h2>
-        <p>Besoins les plus cités par les citoyens (eau potable, routes agricoles, électrification, centres de
-          santé, assainissement).</p>
-        <div class="bar"><span>Routes — 82%</span>
-          <div><i style="width:82%"></i></div>
-        </div>
-        <div class="bar"><span>Santé — 74%</span>
-          <div><i style="width:74%"></i></div>
-        </div>
-        <div class="bar"><span>Pêche — 61%</span>
-          <div><i style="width:61%"></i></div>
-        </div>
-        <div class="bar"><span>Eau potable — 55%</span>
-          <div><i style="width:55%"></i></div>
-        </div>
-        <div class="bar"><span>Éducation — 48%</span>
-          <div><i style="width:48%"></i></div>
-        </div>
-        <p><small>Chiffres de démonstration, à remplacer par les résultats réels de la consultation.</small>
-        </p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🗳️</span>Espace Candidats (neutre &amp; évolutif)</h2>
-        <p>Chaque candidat déclaré (Mairie, CASEC, ASEC, Députation) dispose d’une fiche identique : parcours,
-          programme en 5 points et réponses aux attentes des citoyens.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">📜</span>Charte de modération</h2>
-        <p>1. Respect : aucune insulte, menace ou discours de haine. 2. Neutralité : SudHorison ne soutient
-          aucun candidat ni parti. 3. Vérité : pas de rumeur ; les faits non vérifiés sont refusés. 4. Vie
-          privée : pas de noms de particuliers ni de numéros personnels. 5. Utilité : un message = une attente
-          claire. Publication sous 48 h après vérification.</p>
-      </div>
-    </div>
-  </main>
-  <footer id="foot">
-    <div class="fg">
-      <div><b>🌊 Portail Grand Sud</b>Portail citoyen indépendant du Grand Sud d’Haïti, lancé avec
-        Saint-Louis-du-Sud comme commune pilote.</div>
-      <div>
-        <b>Navigation</b><a href="index.html">🏠 Accueil</a><a href="citoyen.html">🗳️ Espace Citoyen</a><a href="actualites.html">📰 Actualités</a><a href="annuaire.html">📒 Annuaire</a><a href="economie.html">⚓ Économie</a><a href="diaspora.html">🌍 Diaspora</a><a href="decouvrir.html">🏝️ Découvrir</a><a href="contact.html">✉️ Contact</a>
-      </div>
-      <div>
-        <b>Contact &amp; don</b><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💬 WhatsApp +509 3904 5395</a><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💛 Faites un don</a>
-      </div>
-    </div>
-    <div class="copy">© 2026 Portail Grand Sud · SudHorison</div>
-  </footer>
+  <div id="top"></div>
+  <main id="app"></main>
+  <footer id="foot"></footer>
   <noscript>Ce portail nécessite JavaScript.</noscript>
-  <script src="js/site.js"></script>
-  <script src="js/app.js"></script>
-</body>
 
-</html>
+  <script>
+  window.PAGE = {
+   "k": "citoyen",
+   "n": ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"],
+   "h": [
+    "Espace Citoyen & Élections : vos attentes, leurs engagements.",
+    "Espas Sitwayen & Eleksyon : atant ou yo, angajman yo.",
+    "Citizen Space & Elections: your expectations, their commitments."
+   ],
+   "s": [
+    [
+     ["Vos attentes par section communale", "Atant ou yo pa seksyon kominal", "Your expectations by communal section"],
+     [
+      "Précisez votre quartier ou section (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). Le questionnaire prend moins de deux minutes.",
+      "Presize katye oswa seksyon w lan (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). Kesyonè a pran mwens pase de minit.",
+      "Specify your neighborhood or section (Centre-ville, Grand-Fonds, Baie-Dumesle, Grenodière, Zanglais, Sucrerie-Henri, Solon, Cherette, Corail-Henri). The survey takes under two minutes."
+     ],
+     "form"
+    ],
+    [
+     ["Mur des doléances validées", "Mi dola ki valide", "Validated grievances wall"],
+     0,
+     "wall"
+    ],
+    [
+     ["Baromètre des priorités", "Baromèt priyorite yo", "Priorities barometer"],
+     [
+      "Besoins les plus cités par les citoyens (eau potable, routes agricoles, électrification, centres de santé, assainissement).",
+      "Bezwen sitwayen yo site plis (dlo potab, wout agrikòl, elektrisite, sant sante, asenisman).",
+      "Needs most cited by citizens (drinking water, farm roads, electrification, health centers, sanitation)."
+     ],
+     "bars"
+    ],
+    [
+     ["Espace Candidats (neutre & évolutif)", "Espas Kandida yo (net & evolitif)", "Candidates Space (neutral & evolving)"],
+     [
+      "Chaque candidat déclaré (Mairie, CASEC, ASEC, Députation) dispose d’une fiche identique : parcours, programme en 5 points et réponses aux attentes des citoyens.",
+      "Chak kandida ki deklare (Meri, CASEC, ASEC, Depitasyon) gen yon fich idantik : pakou, pwogram an 5 pwen ak repons a atant sitwayen yo.",
+      "Each declared candidate (Mayor, CASEC, ASEC, Deputy) has an identical profile: background, 5-point platform, and responses to citizen expectations."
+     ]
+    ],
+    [
+     ["Charte de modération", "Chat moderasyon", "Moderation charter"],
+     [
+      "1. Respect : aucune insulte, menace ou discours de haine. 2. Neutralité : SudHorison ne soutient aucun candidat ni parti. 3. Vérité : pas de rumeur ; les faits non vérifiés sont refusés. 4. Vie privée : pas de noms de particuliers ni de numéros personnels. 5. Utilité : un message = une attente claire. Publication sous 48 h après vérification.",
+      "1. Respè : okenn ensilt, menas oswa diskou rayisab. 2. Netralite : SudHorison pa sipòte okenn kandida ni okenn pati. 3. Laverite : pa gen rimè ; enfòmasyon ki pa verifye refize. 4. Vi prive : pa gen non moun prive ni nimewo pèsonèl. 5. Itilite : yon mesaj = yon atant klè. Piblikasyon anba 48 èdtan apre verifikasyon.",
+      "1. Respect: no insults, threats, or hate speech. 2. Neutrality: SudHorison endorses no candidate or party. 3. Truth: no rumors; unverified claims are rejected. 4. Privacy: no private individuals' names or personal phone numbers. 5. Clarity: one message = one clear expectation. Published within 48 hours after verification."
+     ]
+    ]
+   ]
+  };
+
+  (function(){
+    var fallbackFav = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg";
+    var probe = new Image();
+    probe.src = "vil.jpg";
+    probe.onerror = function(){
+      var subProbe = new Image();
+      subProbe.src = "img/vil.jpg";
+      subProbe.onload = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = "img/vil.jpg";
+      };
+      subProbe.onerror = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = fallbackFav;
+      };
+    };
+
+    var LN = ["FR", "KR", "EN"];
+    var lang = 0;
+    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+
+    var NAV_ITEMS = [
+      { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
+      { f: "citoyen.html", k: "citoyen", n: ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"] },
+      { f: "actualites.html", k: "actualites", n: ["Actualités", "Nouvèl", "News"] },
+      { f: "annuaire.html", k: "annuaire", n: ["Annuaire", "Anyè", "Directory"] },
+      { f: "economie.html", k: "economie", n: ["Économie", "Ekonomi", "Economy"] },
+      { f: "diaspora.html", k: "diaspora", n: ["Diaspora", "Dyaspora", "Diaspora"] },
+      { f: "decouvrir.html", k: "decouvrir", n: ["Découvrir", "Dekouvri", "Discover"] },
+      { f: "contact.html", k: "contact", n: ["Contact", "Kontak", "Contact"] }
+    ];
+
+    var SECTIONS = [
+      ["Centre-ville", "Sant vil", "Town Center"],
+      ["Grand-Fonds", "Grand-Fonds", "Grand-Fonds"],
+      ["Baie-Dumesle", "Baie-Dumesle", "Baie-Dumesle"],
+      ["Grenodière", "Grenodière", "Grenodière"],
+      ["Zanglais", "Zanglais", "Zanglais"],
+      ["Sucrerie-Henri", "Sucrerie-Henri", "Sucrerie-Henri"],
+      ["Solon", "Solon", "Solon"],
+      ["Cherette", "Cherette", "Cherette"],
+      ["Corail-Henri", "Corail-Henri", "Corail-Henri"]
+    ];
+
+    var POSTS = [
+      ["Maire", "Majistra", "Mayor"],
+      ["CASEC / ASEC", "CASEC / ASEC", "CASEC / ASEC"],
+      ["Député", "Depite", "Deputy"],
+      ["Autre", "Lòt", "Other"]
+    ];
+
+    var THEMES = [
+      ["Routes", "Wout", "Roads"],
+      ["Santé", "Sante", "Health"],
+      ["Pêche", "Lapèch", "Fishing"],
+      ["Eau potable", "Dlo potab", "Drinking water"],
+      ["Éducation", "Edikasyon", "Education"]
+    ];
+
+    var BARS = [
+      [["Routes", "Wout", "Roads"], 82],
+      [["Santé", "Sante", "Health"], 74],
+      [["Pêche", "Lapèch", "Fishing"], 61],
+      [["Eau potable", "Dlo potab", "Drinking water"], 55],
+      [["Éducation", "Edikasyon", "Education"], 48]
+    ];
+
+    var WALL = [
+      [
+        ["Réparer la route vers le littoral : les pêcheurs perdent des heures chaque semaine.", "Repare wout ki mennen sou litoral la : pechè yo pèdi anpil lè chak semèn.", "Repair the road to the coast: fishers lose hours every week."],
+        "Routes · Baie-Dumesle / Littoral"
+      ],
+      [
+        ["Un centre de santé ouvert la nuit pour les urgences.", "Yon sant sante ki ouvè lannuit pou ijans.", "A health center open at night for emergencies."],
+        "Santé · Centre-ville"
+      ],
+      [
+        ["De la glace et un point de stockage pour la pêche.", "Glas ak yon kote pou konsève pwason pou lapèch.", "Ice and a cold-storage point for fishing."],
+        "Pêche · Zanglais / Littoral"
+      ]
+    ];
+
+    var TXT = {
+      sec: ["Section communale", "Seksyon kominal", "Communal section"],
+      post: ["Poste visé", "Pòs vize", "Office sought"],
+      th: ["Thème prioritaire", "Tèm priyorite", "Priority theme"],
+      msg: ["Votre message", "Mesaj ou", "Your message"],
+      send: ["Envoyer", "Voye", "Send"],
+      ex: ["Exemples de doléances validées (démonstration)", "Egzanp dola ki valide (demo)", "Examples of validated grievances (demo)"],
+      demo: ["Chiffres de démonstration, à remplacer par les résultats réels de la consultation.", "Chif demonstrasyon, pou ranplase ak vrè rezilta konsiltasyon an.", "Demo figures, to be replaced by real consultation results."],
+      ok: ["Merci ! Votre message est prêt à être envoyé pour vérification.", "Mèsi ! Mesaj ou pare pou voye pou verifikasyon.", "Thank you! Your message is ready to send for verification."],
+      wa: ["Envoyer sur WhatsApp →", "Voye sou WhatsApp →", "Send via WhatsApp →"],
+      don: ["💛 Faites un don", "💛 Fè yon don", "💛 Donate"],
+      pilot: ["Commune pilote", "Komin pilòt", "Pilot commune"],
+      foot: [
+        "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+        "© 2026 SudHorison · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
+        "© 2026 SudHorison · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
+      ]
+    };
+
+    var ICONS = ["📝", "💬", "📊", "🗳️", "📜"];
+
+    function t(arr){ return arr ? arr[lang] : ""; }
+
+    function makeOpts(list){
+      return list.map(function(item){ return "<option>" + t(item) + "</option>"; }).join("");
+    }
+
+    function renderForm(){
+      return (
+        "<label>" + t(TXT.sec) + "<select id=\"f1\">" + makeOpts(SECTIONS) + "</select></label>" +
+        "<label>" + t(TXT.post) + "<select id=\"f2\">" + makeOpts(POSTS) + "</select></label>" +
+        "<label>" + t(TXT.th) + "<select id=\"f3\">" + makeOpts(THEMES) + "</select></label>" +
+        "<label>" + t(TXT.msg) + "<textarea id=\"f4\" rows=\"4\"></textarea></label>" +
+        "<p><button type=\"button\" class=\"btn\" onclick=\"window.__subCitoyen()\">" + t(TXT.send) + "</button></p>" +
+        "<div id=\"res\"></div>"
+      );
+    }
+
+    window.__subCitoyen = function(){
+      var msgEl = document.getElementById("f4");
+      var resEl = document.getElementById("res");
+      if(!msgEl || !resEl) return;
+      var val = msgEl.value.trim();
+      if(!val){ msgEl.focus(); return; }
+      var secVal = document.getElementById("f1").value;
+      var postVal = document.getElementById("f2").value;
+      var thVal = document.getElementById("f3").value;
+      var text = "[SudHorison - Saint-Louis-du-Sud] " + secVal + " | " + postVal + " | " + thVal + " | " + val;
+      resEl.innerHTML =
+        "<div class=\"ok\">" + t(TXT.ok) + "<br>" +
+        "<a target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=" + encodeURIComponent(text) + "\">" + t(TXT.wa) + "</a></div>";
+    };
+
+    function renderCitoyen(){
+      var p = window.PAGE;
+      document.documentElement.lang = ["fr", "ht", "en"][lang];
+      document.title = t(p.n) + " | SudHorison — Saint-Louis-du-Sud";
+
+      var topEl = document.getElementById("top");
+      if(topEl){
+        topEl.innerHTML =
+          "<header>" +
+            "<div class=\"top\">" +
+              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorison</b><small>Portail Grand Sud</small></span></a>" +
+              "<div class=\"comm\"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>" + t(TXT.pilot) + "</em></div>" +
+              "<div class=\"lang\">" + LN.map(function(l, i){
+                return "<button type=\"button\" class=\"" + (i === lang ? "on" : "") + "\" onclick=\"window.__setLangCit(" + i + ")\">" + l + "</button>";
+              }).join("") + "</div>" +
+              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorison\">" + t(TXT.don) + "</a>" +
+            "</div>" +
+            "<nav>" + NAV_ITEMS.map(function(item){
+              return "<a href=\"" + item.f + "\" class=\"" + (item.k === p.k ? "on" : "") + "\">" + t(item.n) + "</a>";
+            }).join("") + "</nav>" +
+          "</header>";
+      }
+
+      var appEl = document.getElementById("app");
+      if(appEl){
+        var cardsHtml = p.s.map(function(sec, idx){
+          var kind = sec[2];
+          var body = sec[1] ? "<p>" + t(sec[1]) + "</p>" : "";
+
+          if(kind === "form"){
+            body += renderForm();
+          } else if(kind === "wall"){
+            body += "<p><small>" + t(TXT.ex) + "</small></p>" + WALL.map(function(w){
+              return "<blockquote>" + t(w[0]) + "<br><small>" + w[1] + "</small></blockquote>";
+            }).join("");
+          } else if(kind === "bars"){
+            body += BARS.map(function(b){
+              return "<div class=\"bar\"><span>" + t(b[0]) + " — " + b[1] + "%</span><div><i style=\"width:" + b[1] + "%\"></i></div></div>";
+            }).join("") + "<p><small>" + t(TXT.demo) + "</small></p>";
+          }
+
+          return "<div class=\"card" + (kind ? " wide" : "") + "\"><h2><span class=\"ico\">" + (ICONS[idx] || "•") + "</span>" + t(sec[0]) + "</h2>" + body + "</div>";
+        }).join("");
+
+        appEl.innerHTML =
+          "<section class=\"hero\" style=\"--im:url('citoyen-sls.jpg')\">" +
+            "<div class=\"hero
