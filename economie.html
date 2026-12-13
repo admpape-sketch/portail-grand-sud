@@ -1,82 +1,171 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Économie | Portail Grand Sud — Saint-Louis-du-Sud</title>
-  <meta name="description"
-    content="Portail Grand Sud : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
-  <meta name="theme-color" content="#0b5ed7">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Économie | SudHorison — Saint-Louis-du-Sud</title>
+  <meta name="description" content="SudHorison : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
+  <meta name="theme-color" content="#2f7d32">
+  <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
+  <link rel="apple-touch-icon" href="vil.jpg">
+
+  <link id="main-css" rel="stylesheet" href="style.css"
+        onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
 </head>
 
-
-<!-- Page : economie.html — contenu complet en français (les boutons FR/KR/EN le traduisent). Données : communes/saint-louis-du-sud.js -->
 <body data-page="economie" class="p-economie">
   <a class="skip" href="#app">Aller au contenu</a>
-  <div id="top">
-    <header>
-      <div class="top">
-        <a class="brand" href="index.html"><span class="mk">🌊</span><span><b>Portail Grand Sud</b><small>SudHorison</small></span></a>
-        <div class="comm"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>Commune pilote</em></div>
-        <div class="lang">
-          <button class="on" onclick="setLang(0)">FR</button><button class="" onclick="setLang(1)">KR</button><button class="" onclick="setLang(2)">EN</button>
-        </div>
-        <a class="don" target="_blank" rel="noopener" href="https://wa.me/50939045395?text=Bonjou%20Portail%20Grand%20Sud">💛 Faites un don</a>
-      </div>
-      <nav>
-        <a href="index.html" class="">🏠 Accueil</a><a href="citoyen.html" class="">🗳️ Espace Citoyen</a><a href="actualites.html" class="">📰 Actualités</a><a href="annuaire.html" class="">📒 Annuaire</a><a href="economie.html" class="on">⚓ Économie</a><a href="diaspora.html" class="">🌍 Diaspora</a><a href="decouvrir.html" class="">🏝️ Découvrir</a><a href="contact.html" class="">✉️ Contact</a>
-      </nav>
-    </header>
-  </div>
-  <main id="app">
-    <section class="hero" style="--im:url('img/economie-sls.jpg')">
-      <div class="hero-in"><span class="chip">📍 Saint-Louis-du-Sud · Commune pilote</span>
-        <h1>Économie, pêche &amp; agriculture — Saint-Louis-du-Sud</h1>
-      </div>
-    </section>
-    <div id="cards" class="cards">
-      <div class="card">
-        <h2><span class="ico">🌾</span>Filières agricoles &amp; maritimes</h2>
-        <p>L’économie de Saint-Louis-du-Sud repose sur deux piliers : la pêche artisanale dans la baie
-          (poissons de récif, lambis, langoustes) et l’agriculture diversifiée des plaines et mornes (canne à
-          sucre, maïs, igname, banane plantain, manioc, mangues et noix de coco).</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">🤝</span>Coopératives et transformation locale</h2>
-        <p>Groupements de pêcheurs côtiers, associations de planteurs, guildives artisanales (clairin),
-          moulins et transformation agroalimentaire.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">⚓</span>Potentiel portuaire &amp; écotourisme</h2>
-        <p>Grâce à sa baie profonde et abritée à 25 km des Cayes, Saint-Louis-du-Sud dispose d’un emplacement
-          stratégique pour le cabotage maritime régional, la pêche semi-industrielle et l’écotourisme
-          historique autour du Fort Saint-Louis et du Fort des Oliviers.</p>
-      </div>
-      <div class="card">
-        <h2><span class="ico">💼</span>Offres, formations &amp; partenaires</h2>
-        <p>Appels à projets agricoles, microcrédit, formations techniques pour jeunes et mise en relation
-          directe entre producteurs locaux et acheteurs du Grand Sud ou de la diaspora.</p>
-      </div>
-    </div>
-  </main>
-  <footer id="foot">
-    <div class="fg">
-      <div><b>🌊 Portail Grand Sud</b>Portail citoyen indépendant du Grand Sud d’Haïti, lancé avec
-        Saint-Louis-du-Sud comme commune pilote.</div>
-      <div>
-        <b>Navigation</b><a href="index.html">🏠 Accueil</a><a href="citoyen.html">🗳️ Espace Citoyen</a><a href="actualites.html">📰 Actualités</a><a href="annuaire.html">📒 Annuaire</a><a href="economie.html">⚓ Économie</a><a href="diaspora.html">🌍 Diaspora</a><a href="decouvrir.html">🏝️ Découvrir</a><a href="contact.html">✉️ Contact</a>
-      </div>
-      <div>
-        <b>Contact &amp; don</b><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💬 WhatsApp +509 3904 5395</a><a target="_blank" rel="noopener" href="https://wa.me/50939045395">💛 Faites un don</a>
-      </div>
-    </div>
-    <div class="copy">© 2026 Portail Grand Sud · SudHorison</div>
-  </footer>
+  <div id="top"></div>
+  <main id="app"></main>
+  <footer id="foot"></footer>
   <noscript>Ce portail nécessite JavaScript.</noscript>
-  <script src="js/site.js"></script>
-  <script src="js/app.js"></script>
-</body>
 
+  <script>
+  window.PAGE = {
+   "k": "economie",
+   "n": ["Économie", "Ekonomi", "Economy"],
+   "h": [
+    "Économie, pêche & agriculture — Saint-Louis-du-Sud",
+    "Ekonomi, lapèch & agrikilti — Sen Lwi di Sid",
+    "Economy, fishing & agriculture — Saint-Louis-du-Sud"
+   ],
+   "s": [
+    [
+     ["Filières agricoles & maritimes", "Filyè agrikòl & maritim", "Agricultural & marine sectors"],
+     [
+      "L’économie de Saint-Louis-du-Sud repose sur deux piliers : la pêche artisanale dans la baie (poissons de récif, lambis, langoustes) et l’agriculture diversifiée des plaines et mornes (canne à sucre, maïs, igname, banane plantain, manioc, mangues et noix de coco).",
+      "Ekonomi Sen Lwi di Sid chita sou de poto mitan : lapèch atizanal nan bè a (pwason resif, lanbi, woma) ak agrikilti varye nan plèn ak mòn yo (kann, mayi, yanm, bannann pèze, manyòk, mango ak kokoye).",
+      "Saint-Louis-du-Sud's economy rests on two pillars: artisanal fishing in the bay (reef fish, conch, lobster) and diversified farming across plains and hills (sugarcane, corn, yam, plantain, cassava, mangoes, and coconuts)."
+     ]
+    ],
+    [
+     ["Coopératives et transformation locale", "Kowoperativ ak transfòmasyon lokal", "Cooperatives & local processing"],
+     [
+      "Groupements de pêcheurs côtiers, associations de planteurs, guildives artisanales (clairin), moulins et transformation agroalimentaire.",
+      "Gwoupman pechè kotyè, asosyasyon plantè, guildiv atizanal (kleren), moulen ak transfòmasyon agroalimantè.",
+      "Coastal fishers' groups, farmers' associations, artisanal distilleries (clairin), mills, and agri-food processing."
+     ]
+    ],
+    [
+     ["Potentiel portuaire & écotourisme", "Potansyèl pòtyè & ekotouris", "Port potential & ecotourism"],
+     [
+      "Grâce à sa baie profonde et abritée à 25 km des Cayes, Saint-Louis-du-Sud dispose d’un emplacement stratégique pour le cabotage maritime régional, la pêche semi-industrielle et l’écotourisme historique autour du Fort Saint-Louis et du Fort des Oliviers.",
+      "Gras ak bè pwofon e pwoteje li a ki a 25 km de Okay, Sen Lwi di Sid gen yon pozisyon estratejik pou kabotaj maritim rejyonal, lapèch semi-endistriyel ak ekotouris istorik alantou Fò Sen Lwi ak Fò Zolivye.",
+      "Thanks to its deep, sheltered bay 25 km from Les Cayes, Saint-Louis-du-Sud holds a strategic location for regional coastal shipping, semi-industrial fishing, and historical ecotourism around Fort Saint-Louis and Fort des Oliviers."
+     ]
+    ],
+    [
+     ["Offres, formations & partenaires", "Òf, fòmasyon & patnè", "Opportunities, training & partners"],
+     [
+      "Appels à projets agricoles, microcrédit, formations techniques pour jeunes et mise en relation directe entre producteurs locaux et acheteurs du Grand Sud ou de la diaspora.",
+      "Apèl a pwojè agrikòl, mikwo-kredi, fòmasyon teknik pou jèn yo ak koneksyon dirèk ant pwodiktè lokal yo ak achtè nan Gran Sid la oswa nan dyaspora a.",
+      "Agricultural project calls, microcredit, technical youth training, and direct connections between local producers and buyers in the Grand Sud or the diaspora."
+     ]
+    ]
+   ]
+  };
+
+  (function(){
+    var fallbackFav = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/240px-Paysage_Saint-Louis-du-Sud.jpg";
+    var probe = new Image();
+    probe.src = "vil.jpg";
+    probe.onerror = function(){
+      var subProbe = new Image();
+      subProbe.src = "img/vil.jpg";
+      subProbe.onload = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = "img/vil.jpg";
+      };
+      subProbe.onerror = function(){
+        var fav = document.getElementById("fav-icon");
+        if(fav) fav.href = fallbackFav;
+      };
+    };
+
+    var LN = ["FR", "KR", "EN"];
+    var lang = 0;
+    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+
+    var NAV_ITEMS = [
+      { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
+      { f: "citoyen.html", k: "citoyen", n: ["Espace Citoyen", "Espas Sitwayen", "Citizen Space"] },
+      { f: "actualites.html", k: "actualites", n: ["Actualités", "Nouvèl", "News"] },
+      { f: "annuaire.html", k: "annuaire", n: ["Annuaire", "Anyè", "Directory"] },
+      { f: "economie.html", k: "economie", n: ["Économie", "Ekonomi", "Economy"] },
+      { f: "diaspora.html", k: "diaspora", n: ["Diaspora", "Dyaspora", "Diaspora"] },
+      { f: "decouvrir.html", k: "decouvrir", n: ["Découvrir", "Dekouvri", "Discover"] },
+      { f: "contact.html", k: "contact", n: ["Contact", "Kontak", "Contact"] }
+    ];
+
+    var ICONS = ["🌾", "🤝", "⚓", "💼"];
+    var DON_TXT = ["💛 Faites un don", "💛 Fè yon don", "💛 Donate"];
+    var PILOT_TXT = ["Commune pilote", "Komin pilòt", "Pilot commune"];
+    var FOOT_TXT = [
+      "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+      "© 2026 SudHorison · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
+      "© 2026 SudHorison · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
+    ];
+
+    function t(arr){ return arr ? arr[lang] : ""; }
+
+    function renderEconomie(){
+      var p = window.PAGE;
+      document.documentElement.lang = ["fr", "ht", "en"][lang];
+      document.title = t(p.n) + " | SudHorison — Saint-Louis-du-Sud";
+
+      var topEl = document.getElementById("top");
+      if(topEl){
+        topEl.innerHTML =
+          "<header>" +
+            "<div class=\"top\">" +
+              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorison</b><small>Portail Grand Sud</small></span></a>" +
+              "<div class=\"comm\"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>" + t(PILOT_TXT) + "</em></div>" +
+              "<div class=\"lang\">" + LN.map(function(l, i){
+                return "<button type=\"button\" class=\"" + (i === lang ? "on" : "") + "\" onclick=\"window.__setLangEco(" + i + ")\">" + l + "</button>";
+              }).join("") + "</div>" +
+              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorison\">" + t(DON_TXT) + "</a>" +
+            "</div>" +
+            "<nav>" + NAV_ITEMS.map(function(item){
+              return "<a href=\"" + item.f + "\" class=\"" + (item.k === p.k ? "on" : "") + "\">" + t(item.n) + "</a>";
+            }).join("") + "</nav>" +
+          "</header>";
+      }
+
+      var appEl = document.getElementById("app");
+      if(appEl){
+        var cardsHtml = p.s.map(function(sec, idx){
+          return "<div class=\"card\"><h2><span class=\"ico\">" + (ICONS[idx] || "•") + "</span>" + t(sec[0]) + "</h2><p>" + t(sec[1]) + "</p></div>";
+        }).join("");
+
+        appEl.innerHTML =
+          "<section class=\"hero\" style=\"--im:url('economie-sls.jpg')\">" +
+            "<div class=\"hero-in\">" +
+              "<span class=\"chip\">📍 Saint-Louis-du-Sud · " + t(PILOT_TXT) + "</span>" +
+              "<h1>" + t(p.h) + "</h1>" +
+            "</div>" +
+          "</section>" +
+          "<div id=\"cards\" class=\"cards\">" + cardsHtml + "</div>";
+      }
+
+      var footEl = document.getElementById("foot");
+      if(footEl){
+        footEl.innerHTML = "<div class=\"copy\">" + t(FOOT_TXT) + "</div>";
+      }
+    }
+
+    window.__setLangEco = function(i){
+      lang = i;
+      try { localStorage.setItem("lang", i); } catch(e){}
+      renderEconomie();
+    };
+
+    renderEconomie();
+  })();
+  </script>
+
+  <script src="site.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/site.js';document.body.appendChild(s);}"></script>
+  <script src="app.js"
+          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/app.js';document.body.appendChild(s);}"></script>
+</body>
 </html>
