@@ -11,6 +11,69 @@
 
   <link id="main-css" rel="stylesheet" href="style.css"
         onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
+
+  <style>
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .staff-card {
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .staff-card img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--pr);
+      margin-bottom: 10px;
+      background: var(--card);
+    }
+    .staff-card b {
+      display: block;
+      font-size: 16px;
+      color: var(--tx);
+      margin-bottom: 4px;
+    }
+    .staff-card span {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pr);
+      background: color-mix(in srgb, var(--pr) 10%, transparent);
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .tech-partner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--pr) 6%, var(--bg));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tech-partner p {
+      margin: 0;
+      font-size: 14px;
+    }
+    .tech-partner a.btn {
+      font-size: 13px;
+      padding: 7px 14px;
+    }
+  </style>
 </head>
 
 <body data-page="contact" class="p-contact">
@@ -31,12 +94,21 @@
    ],
    "s": [
     [
-     ["Mission, équipe et réseau de correspondants", "Misyon, ekip ak rezo korespondan", "Mission, team & correspondent network"],
+     ["À propos de SudHorison & Mission", "Sou SudHorison & Misyon", "About SudHorison & Mission"],
      [
-      "SudHorison est un portail citoyen indépendant dédié au Grand Sud d’Haïti, lancé avec Saint-Louis-du-Sud comme commune pilote. Notre équipe réunit des rédacteurs, techniciens et correspondants bénévoles dans les sections communales pour informer sans parti pris et relier la commune à sa diaspora.",
-      "SudHorison se yon pòtay sitwayen endepandan ki dedye a Gran Sid Ayiti, ki lanse ak Sen Lwi di Sid kòm premye komin pilòt. Ekip nou an reyini redaktè, teknisyen ak korespondan volontè nan seksyon kominal yo pou enfòme san patipri epi konekte komin nan ak dyaspora li.",
-      "SudHorison is an independent citizen portal dedicated to Haiti’s Grand Sud, launched with Saint-Louis-du-Sud as its pilot commune. Our team brings together editors, technicians, and volunteer correspondents across the communal sections to inform impartially and connect the commune with its diaspora."
+      "SudHorison est un portail citoyen indépendant dédié au Grand Sud d’Haïti, lancé avec Saint-Louis-du-Sud comme commune pilote. Notre mission est d'informer sans parti pris, de valoriser le patrimoine local et de relier la commune à sa diaspora grâce à un réseau de correspondants bénévoles dans les sections communales.",
+      "SudHorison se yon pòtay sitwayen endepandan ki dedye a Gran Sid Ayiti, ki lanse ak Sen Lwi di Sid kòm premye komin pilòt. Misyon nou se enfòme san patipri, mete eritaj lokal la an valè epi konekte komin nan ak dyaspora li gras ak yon rezo korespondan volontè nan seksyon kominal yo.",
+      "SudHorison is an independent citizen portal dedicated to Haiti’s Grand Sud, launched with Saint-Louis-du-Sud as its pilot commune. Our mission is to inform impartially, showcase local heritage, and connect the commune with its diaspora through a network of volunteer correspondents across communal sections."
      ]
+    ],
+    [
+     ["L'Équipe & Maintenance technique", "Ekip la & Antretyen teknik", "Team & Technical Maintenance"],
+     [
+      "Découvrez les responsables qui coordonnent la gestion éditoriale et l'infrastructure numérique de la plateforme :",
+      "Dekouvri responsab ki kowòdone jesyon editoryal ak enfrastrikti nimerik platfòm nan :",
+      "Meet the leads coordinating the editorial management and digital infrastructure of the platform:"
+     ],
+     "staff"
     ],
     [
      ["Proposer une info ou devenir correspondant", "Pwopoze yon enfòmasyon oswa vin korespondan", "Submit news or become a correspondent"],
@@ -77,7 +149,8 @@
 
     var LN = ["FR", "KR", "EN"];
     var lang = 0;
-    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+    try { lang = parseInt(localStorage.getItem("lang"), 10) || 0; } catch(e){}
+    if(lang < 0 || lang > 2) lang = 0;
 
     var NAV_ITEMS = [
       { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
@@ -90,7 +163,33 @@
       { f: "contact.html", k: "contact", n: ["Contact", "Kontak", "Contact"] }
     ];
 
+    var STAFF_MEMBERS = [
+      {
+        img: "img.jpg",
+        altImg: "img/img.jpg",
+        name: "Junior Joseph HENRY",
+        role: ["Manager SudHorison", "Manadjè SudHorison", "Manager, SudHorison"]
+      },
+      {
+        img: "img2.jpg",
+        altImg: "img/img2.jpg",
+        name: "Marc Arthur DORANTE",
+        role: ["Resp. Rédaction SudHorison", "Resp. Redaksyon SudHorison", "Head of Editorial, SudHorison"]
+      }
+    ];
+
     var TXT = {
+      techTitle: [
+        "🛠️ Maintenance & développement technique : <strong>Futuraura</strong>",
+        "🛠️ Antretyen & devlopman teknik : <strong>Futuraura</strong>",
+        "🛠️ Technical maintenance & development: <strong>Futuraura</strong>"
+      ],
+      techDesc: [
+        "Firme technologique engagée pour la maintenance, l'hébergement et l'évolution technique du portail SudHorison.",
+        "Fim teknolojik ki angaje pou antretyen, ebèjman ak evolisyon teknik pòtay SudHorison.",
+        "Technology firm contracted for the maintenance, hosting, and technical evolution of the SudHorison portal."
+      ],
+      techBtn: ["Visiter futuraura.site →", "Vizite futuraura.site →", "Visit futuraura.site →"],
       nm: ["Nom (facultatif)", "Non (si ou vle)", "Name (optional)"],
       sub: ["Sujet", "Sijè", "Subject"],
       msg: ["Votre message", "Mesaj ou", "Your message"],
@@ -106,9 +205,34 @@
       ]
     };
 
-    var ICONS = ["✍️", "📩", "⚖️"];
+    var ICONS = ["✍️", "👥", "📩", "⚖️"];
 
     function t(arr){ return arr ? arr[lang] : ""; }
+
+    function renderStaff(){
+      var membersHtml = STAFF_MEMBERS.map(function(m){
+        var fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84"><rect width="84" height="84" fill="#e2e8f1"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="34">👤</text></svg>');
+        return (
+          '<div class="staff-card">' +
+            '<img src="' + m.img + '" alt="' + m.name + '" ' +
+            'onerror="if(!this.dataset.sub){this.dataset.sub=\'1\';this.src=\'' + m.altImg + '\';}else{this.onerror=null;this.src=\'' + fallbackSvg + '\';}">' +
+            '<b>' + m.name + '</b>' +
+            '<span>' + t(m.role) + '</span>' +
+          '</div>'
+        );
+      }).join("");
+
+      var partnerHtml =
+        '<div class="tech-partner">' +
+          '<div>' +
+            '<p>' + t(TXT.techTitle) + '</p>' +
+            '<p style="font-size:13px;margin-top:4px">' + t(TXT.techDesc) + '</p>' +
+          '</div>' +
+          '<a class="btn" href="https://futuraura.site" target="_blank" rel="noopener">' + t(TXT.techBtn) + '</a>' +
+        '</div>';
+
+      return '<div class="staff-grid">' + membersHtml + '</div>' + partnerHtml;
+    }
 
     function renderForm2(){
       return (
@@ -162,6 +286,7 @@
         var cardsHtml = p.s.map(function(sec, idx){
           var kind = sec[2];
           var body = sec[1] ? "<p>" + t(sec[1]) + "</p>" : "";
+          if(kind === "staff") body += renderStaff();
           if(kind === "form2") body += renderForm2();
           return "<div class=\"card" + (kind ? " wide" : "") + "\"><h2><span class=\"ico\">" + (ICONS[idx] || "•") + "</span>" + t(sec[0]) + "</h2>" + body + "</div>";
         }).join("");
@@ -188,13 +313,12 @@
       renderContact();
     };
 
-    renderContact();
+    if(document.readyState === "loading"){
+      document.addEventListener("DOMContentLoaded", renderContact);
+    } else {
+      renderContact();
+    }
   })();
   </script>
-
-  <script src="site.js"
-          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/site.js';document.body.appendChild(s);}"></script>
-  <script src="app.js"
-          onerror="if(!this.dataset.alt){this.dataset.alt='1';var s=document.createElement('script');s.src='js/app.js';document.body.appendChild(s);}"></script>
 </body>
 </html>
