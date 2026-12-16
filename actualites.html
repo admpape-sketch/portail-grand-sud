@@ -15,10 +15,14 @@
   <style>
     .news-feed{display:flex;flex-direction:column;gap:14px;margin-top:12px}
     .news-item{background:rgba(15,23,42,.03);border:1px solid var(--bd,rgba(0,0,0,.1));border-left:4px solid #c2410c;border-radius:12px;padding:14px 16px}
+    .news-item.alert-box{border-left-color:#d97706}
+    .news-item.agenda-box{border-left-color:#0b5ed7}
     .news-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:3px 8px;border-radius:999px;background:rgba(194,65,12,.12);color:#c2410c;margin-bottom:6px}
+    .news-badge.alert{background:rgba(217,119,6,.14);color:#b45309}
+    .news-badge.agenda{background:rgba(11,94,215,.12);color:#0b5ed7}
     .news-item h3{margin:0 0 8px;font-size:16px;line-height:1.35}
     .news-item p{margin:0 0 8px;line-height:1.55}
-    .news-item ol{margin:6px 0 10px 20px;padding:0;line-height:1.55}
+    .news-item ol,.news-item ul{margin:6px 0 10px 20px;padding:0;line-height:1.55}
     .news-item li{margin-bottom:6px}
     .news-loc{font-size:13px;background:rgba(11,94,215,.06);border-radius:8px;padding:6px 10px;margin:8px 0;line-height:1.45}
     .news-ref{margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd,rgba(0,0,0,.15));font-size:12px;opacity:.9;line-height:1.45}
@@ -74,6 +78,52 @@
 
     '</div>';
 
+  var ALERTS_2026_HTML =
+    '<div class="news-feed">' +
+
+      '<article class="news-item alert-box">' +
+        '<span class="news-badge alert">Météo & Vigilance Maritime · Décembre 2026</span>' +
+        '<h3>Climat local et Bulletin maritime de l\'UHM</h3>' +
+        '<ul>' +
+          '<li><strong>Températures et climat à Saint-Louis-du-Sud :</strong> En ce mois de décembre 2026, le temps reste globalement sec et modéré sur la commune, avec des températures maximales en journée comprises entre <strong>26°C et 31°C</strong> (79°F – 88°F) et des minimales nocturnes autour de <strong>17°C à 25°C</strong> (63°F – 72°F).</li>' +
+          '<li><strong>Bulletin de l\'Unité Hydrométéorologique d\'Haïti (UHM) – Vigilance maritime :</strong> Le bulletin officiel de l\'UHM (valable jusqu\'au 16 décembre 2026) signale un temps sec mais venteux avec des rafales sur le pays, et émet un <strong>avis de prudence pour la zone côtière Sud</strong> (vents d\'est à sud-est de 20 à 30 nœuds, vagues de 8 à 12 pieds, mer très agitée à forte). Il est recommandé aux petites embarcations de Saint-Louis-du-Sud d\'éviter le large.</li>' +
+        '</ul>' +
+        '<div class="news-ref"><strong>Sources météo :</strong> Bulletin officiel de l\'UHM / Météo Haïti (14 décembre 2026) • Prévisions mensuelles AccuWeather – Saint-Louis-du-Sud • Prévisions Meteoprog – Saint-Louis-du-Sud (Décembre 2026).</div>' +
+      '</article>' +
+
+      '<article class="news-item alert-box">' +
+        '<span class="news-badge alert">Circulation Routière · Décembre 2026</span>' +
+        '<h3>État de la Route Nationale #2 (RN2)</h3>' +
+        '<p>Le <strong>8 décembre 2026</strong>, l\'Association des Propriétaires et Chauffeurs d\'Haïti (APCH) a publiquement réclamé la sécurisation et la réouverture complète de la Route Nationale #2 (reliant Port-au-Prince au Grand Sud via Carrefour et Gressier), un axe vital pour l\'approvisionnement et le transport des passagers vers Aquin, Saint-Louis-du-Sud et Les Cayes.</p>' +
+        '<div class="news-ref"><strong>Sources routières :</strong> AlterPresse (8 décembre 2026) – L\'APCH réclame la réouverture de la RN2 • MAXImini (4 décembre 2026) – Opérations de sécurisation sur la RN2.</div>' +
+      '</article>' +
+
+    '</div>';
+
+  var AGENDA_2026_HTML =
+    '<div class="news-feed">' +
+
+      '<article class="news-item agenda-box">' +
+        '<span class="news-badge agenda">7 Décembre 2026 · Paris / Diaspora</span>' +
+        '<h3>Gala caritatif Actions pour Haïti</h3>' +
+        '<p>Organisation à Paris d\'un gala de soutien présidé par <strong>Anne-Louise Mesadieu</strong> (avec la participation de l\'artiste saint-louisien <strong>Dener Céide</strong>) pour financer la construction de la Maison de la Jeunesse, de la Culture et de la Francophonie à Saint-Louis-du-Sud.</p>' +
+        '<div class="news-ref"><strong>Source :</strong> Article AfricaPresse.Paris (15 décembre 2026).</div>' +
+      '</article>' +
+
+      '<article class="news-item agenda-box">' +
+        '<span class="news-badge agenda">24 – 25 Décembre 2026 · Commune</span>' +
+        '<h3>Réveillon et Fête de Noël</h3>' +
+        '<p>Messes de minuit et célébrations religieuses à la paroisse <strong>Saint-Louis Roi de France</strong> et dans les chapelles des sections communales, accompagnées de rassemblements familiaux et culturels.</p>' +
+      '</article>' +
+
+      '<article class="news-item agenda-box">' +
+        '<span class="news-badge agenda">26 – 31 Décembre 2026 · Commune</span>' +
+        '<h3>Festivités de fin d\'année</h3>' +
+        '<p>Tournois sportifs inter-sections, animations culturelles locales et préparatifs du <strong>1er janvier 2027</strong> (Fête de l\'Indépendance).</p>' +
+      '</article>' +
+
+    '</div>';
+
   window.PAGE = {
    "k": "actualites",
    "n": ["Actualités", "Nouvèl", "News"],
@@ -97,20 +147,30 @@
      }
     ],
     [
-     ["Alertes routières & météo", "Alèt wout & meteyo", "Road & weather alerts"],
+     ["Alertes routières & météo (Décembre 2026)", "Alèt wout & meteyo (Desanm 2026)", "Road & weather alerts (December 2026)"],
      [
-      "État de la circulation sur la Route Nationale #2 (tronçon Aquin – Saint-Louis-du-Sud – Cavaillon – Les Cayes), vigilance côtière et marées, avis publics du Conseil Municipal.",
-      "Eta sikilasyon sou Wout Nasyonal #2 (tronsòn Aquin – Sen Lwi di Sid – Cavaillon – Les Cayes), vijilans kotyè ak mare, avi piblik Konsèy Minisipal la.",
-      "Traffic updates on National Road #2 (Aquin – Saint-Louis-du-Sud – Cavaillon – Les Cayes stretch), coastal and tide watch, public notices from the Municipal Council."
-     ]
+      "Suivi météorologique, vigilance côtière et état de la circulation sur la Route Nationale #2 :",
+      "Suivi meteyolojik, vijilans kotyè ak eta sikilasyon sou Wout Nasyonal #2 a :",
+      "Weather tracking, coastal watch, and traffic updates on National Road #2:"
+     ],
+     {
+       "fr": ALERTS_2026_HTML,
+       "kr": ALERTS_2026_HTML,
+       "en": ALERTS_2026_HTML
+     }
     ],
     [
-     ["Agenda communautaire & fêtes", "Ajanda kominotè & fèt", "Community calendar & festivals"],
+     ["Agenda communautaire & fêtes (Décembre 2026)", "Ajanda kominotè & fèt (Desanm 2026)", "Community calendar & festivals (December 2026)"],
      [
-      "Célébration annuelle de la fête patronale de Saint Louis Roi de France (25 août), championnats sportifs inter-sections, activités culturelles et religieuses.",
-      "Selebrasyon chak ane fèt patwonal Sen Lwi Wa Lafrans (25 out), chanpyona espòtif ant seksyon yo, aktivite kiltirèl ak relijye.",
-      "Annual celebration of the patron saint festival of Saint Louis King of France (August 25), inter-section sports tournaments, cultural and religious events."
-     ]
+      "Événements communautaires, célébrations religieuses et activités de fin d'année à Saint-Louis-du-Sud et dans la diaspora :",
+      "Evènman kominotè, selebrasyon relijye ak aktivite fen ane nan Sen Lwi di Sid ak nan dyaspora a :",
+      "Community events, religious celebrations, and year-end activities in Saint-Louis-du-Sud and the diaspora:"
+     ],
+     {
+       "fr": AGENDA_2026_HTML,
+       "kr": AGENDA_2026_HTML,
+       "en": AGENDA_2026_HTML
+     }
     ],
     [
      ["Carnet communautaire", "Kanè kominotè", "Community bulletin"],
