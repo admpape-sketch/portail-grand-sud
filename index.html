@@ -21,10 +21,29 @@
     .commune-notice{max-width:1120px;margin:10px auto 0;padding:0 16px;display:none}
     .commune-notice.show{display:block}
     .commune-notice .box{background:rgba(11,94,215,.08);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    
+    /* Styles pou Karousèl / Slideshow la */
     .banner-landmark{max-width:1120px;margin:14px auto 0;padding:0 16px}
-    .banner-landmark figure{margin:0;position:relative;border-radius:16px;overflow:hidden;height:210px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
-    .banner-landmark img{width:100%;height:100%;object-fit:cover;display:block}
-    .banner-landmark figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(15,23,42,.85));color:#fff;padding:24px 16px 12px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+    .banner-landmark figure{margin:0;position:relative;border-radius:16px;overflow:hidden;height:260px;box-shadow:0 6px 18px rgba(0,0,0,.1);background:#0f172a}
+    .banner-landmark .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease-in-out;pointer-events:none}
+    .banner-landmark .slide.active{opacity:1;pointer-events:auto}
+    .banner-landmark figcaption{position:absolute;bottom:0;left:0;right:0;z-index:2;background:linear-gradient(transparent,rgba(15,23,42,.88));color:#fff;padding:28px 16px 12px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+    
+    /* Bouton flèch agòch / adwat */
+    .slide-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:rgba(15,23,42,.55);color:#fff;border:1px solid rgba(255,255,255,.25);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .2s}
+    .slide-btn:hover{background:rgba(15,23,42,.85)}
+    .slide-btn.prev{left:12px}
+    .slide-btn.next{right:12px}
+
+    /* Ti pwen endikatè yo */
+    .slide-dots{display:flex;gap:6px;align-items:center}
+    .slide-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);border:none;padding:0;cursor:pointer;transition:all .3s}
+    .slide-dot.active{background:#fff;width:20px;border-radius:4px}
+
+    @media (max-width:600px){
+      .banner-landmark figure{height:210px}
+    }
+
     .page-head{max-width:1120px;margin:18px auto 0;padding:0 16px}
     .page-head .box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;box-shadow:var(--sh)}
     .page-head h1{margin:0 0 12px;font-size:clamp(22px,4vw,34px);line-height:1.2}
@@ -71,13 +90,38 @@
   </header>
 
   <section class="banner-landmark">
-    <figure>
-      <img src="vil.jpg"
-           onerror="if(this.src.indexOf('img/vil.jpg')===-1 && !this.dataset.trySub){this.dataset.trySub='1';this.src='img/vil.jpg';}else{this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/960px-Paysage_Saint-Louis-du-Sud.jpg';}"
-           alt="Baie et paysage côtier de Saint-Louis-du-Sud, Grand Sud, Haïti">
+    <figure id="hero-slider">
+      <!-- Foto 1 : vil.jpeg -->
+      <img class="slide active" src="vil.jpeg"
+           data-caption="📍 Vue de la ville — Saint-Louis-du-Sud, Grand Sud"
+           onerror="if(!this.dataset.trySub){this.dataset.trySub='1';this.src='img/vil.jpeg';}else{this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/960px-Paysage_Saint-Louis-du-Sud.jpg';}"
+           alt="Vue de la ville de Saint-Louis-du-Sud">
+
+      <!-- Foto 2 : st louis.jpeg -->
+      <img class="slide" src="st louis.jpeg"
+           data-caption="📍 Baie & Littoral — Saint-Louis-du-Sud"
+           onerror="if(!this.dataset.trySub){this.dataset.trySub='1';this.src='img/st louis.jpeg';}else{this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/960px-Paysage_Saint-Louis-du-Sud.jpg';}"
+           alt="Paysage côtier de Saint-Louis-du-Sud">
+
+      <!-- Foto 3 : fort2.jpeg -->
+      <img class="slide" src="fort2.jpeg"
+           data-caption="📍 Fort Saint-Louis — Patrimoine historique (1702)"
+           onerror="if(!this.dataset.trySub){this.dataset.trySub='1';this.src='img/fort2.jpeg';}else{this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/960px-Paysage_Saint-Louis-du-Sud.jpg';}"
+           alt="Fort Saint-Louis, monument historique">
+
+      <!-- Foto 4 : ft89.jpeg -->
+      <img class="slide" src="ft89.jpeg"
+           data-caption="📍 Vestiges historiques du Fort — Saint-Louis-du-Sud"
+           onerror="if(!this.dataset.trySub){this.dataset.trySub='1';this.src='img/ft89.jpeg';}else{this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/960px-Paysage_Saint-Louis-du-Sud.jpg';}"
+           alt="Vestiges du Fort Saint-Louis">
+
+      <!-- Bouton navigasyon -->
+      <button type="button" class="slide-btn prev" id="slide-prev" aria-label="Photo précédente">&#10094;</button>
+      <button type="button" class="slide-btn next" id="slide-next" aria-label="Photo suivante">&#10095;</button>
+
       <figcaption>
-        <span>📍 Baie &amp; Fort Saint-Louis — Saint-Louis-du-Sud, Grand Sud</span>
-        <span style="opacity:.85;font-weight:400">Patrimoine historique (1702)</span>
+        <span id="slide-caption">📍 Vue de la ville — Saint-Louis-du-Sud, Grand Sud</span>
+        <div class="slide-dots" id="slide-dots" aria-label="Choisir une photo"></div>
       </figcaption>
     </figure>
   </section>
@@ -119,6 +163,91 @@
   };
 
   (function(){
+    /* ==========================================
+       1. SISTÈM KAROUSÈL FOTO (SLIDESHOW)
+       ========================================== */
+    var slides = document.querySelectorAll("#hero-slider .slide");
+    var dotsContainer = document.getElementById("slide-dots");
+    var captionEl = document.getElementById("slide-caption");
+    var prevBtn = document.getElementById("slide-prev");
+    var nextBtn = document.getElementById("slide-next");
+    var sliderBox = document.getElementById("hero-slider");
+    var currentSlide = 0;
+    var slideInterval;
+
+    if (slides.length > 0) {
+      // Kreye ti pwen yo otomatikman pou chak foto
+      slides.forEach(function(_, idx) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "slide-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "Photo " + (idx + 1));
+        dot.addEventListener("click", function() {
+          goToSlide(idx);
+          resetTimer();
+        });
+        dotsContainer.appendChild(dot);
+      });
+
+      var dots = dotsContainer.querySelectorAll(".slide-dot");
+
+      function goToSlide(index) {
+        slides[currentSlide].classList.remove("active");
+        dots[currentSlide].classList.remove("active");
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("active");
+
+        if (captionEl && slides[currentSlide].dataset.caption) {
+          captionEl.textContent = slides[currentSlide].dataset.caption;
+        }
+      }
+
+      function nextSlide() {
+        goToSlide(currentSlide + 1);
+      }
+
+      function prevSlide() {
+        goToSlide(currentSlide - 1);
+      }
+
+      function startTimer() {
+        slideInterval = setInterval(nextSlide, 4000); // Chanje foto chak 4 segonn
+      }
+
+      function resetTimer() {
+        clearInterval(slideInterval);
+        startTimer();
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function() {
+          nextSlide();
+          resetTimer();
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function() {
+          prevSlide();
+          resetTimer();
+        });
+      }
+
+      // Poz otomatik lè sourit la sou foto a
+      if (sliderBox) {
+        sliderBox.addEventListener("mouseenter", function() { clearInterval(slideInterval); });
+        sliderBox.addEventListener("mouseleave", startTimer);
+      }
+
+      startTimer();
+    }
+
+    /* ==========================================
+       2. LOJIK PAJ LA (LANG, SONDAGE, COMMUNE)
+       ========================================== */
     var LN = ["FR", "KR", "EN"];
     var lang = 0;
     try { lang = parseInt(localStorage.getItem("lang"), 10) || 0; } catch(e){}
