@@ -66,9 +66,9 @@
     </div>
     <div class="commune-bar">
       <div class="inner">
-        <span>📍 <strong>Portail du Grand Sud</strong> — Code postal : HT 8320</span>
+        <span id="portal-postal">📍 <strong>Portail du Grand Sud</strong> — Code postal : HT 8320</span>
         <label style="margin:0;display:inline-flex;align-items:center;gap:6px">
-          <span>Commune :</span>
+          <span id="commune-label">Commune :</span>
           <select id="commune-select" aria-label="Sélectionner une commune">
             <option value="sls" selected>Saint-Louis-du-Sud (Active)</option>
             <option value="cayes">Les Cayes (Bientôt)</option>
@@ -93,22 +93,30 @@
     <figure id="hero-slider">
       <img class="slide active"
            data-files="vil.jpeg,./vil.jpeg,img/vil.jpeg,images/vil.jpeg,vil.jpg,img/vil.jpg"
-           data-caption="📍 Vue de la ville — Saint-Louis-du-Sud, Grand Sud"
+           data-cap-fr="📍 Vue de la ville — Saint-Louis-du-Sud, Grand Sud"
+           data-cap-kr="📍 Bèl vi sou vil la — Sen Lwi di Sid, Gran Sid"
+           data-cap-en="📍 City View — Saint-Louis-du-Sud, Grand South"
            alt="Vue de la ville de Saint-Louis-du-Sud">
 
       <img class="slide"
            data-files="st louis.jpeg,./st louis.jpeg,img/st louis.jpeg,images/st louis.jpeg,st%20louis.jpeg,st-louis.jpeg,st_louis.jpeg,st louis.jpg"
-           data-caption="📍 Baie & Littoral — Saint-Louis-du-Sud"
+           data-cap-fr="📍 Baie & Littoral — Saint-Louis-du-Sud"
+           data-cap-kr="📍 Bè ak Bòlanmè — Sen Lwi di Sid"
+           data-cap-en="📍 Bay & Coastline — Saint-Louis-du-Sud"
            alt="Paysage côtier de Saint-Louis-du-Sud">
 
       <img class="slide"
            data-files="fort2.jpeg,./fort2.jpeg,img/fort2.jpeg,images/fort2.jpeg,fort2.jpg,img/fort2.jpg"
-           data-caption="📍 Fort Saint-Louis — Patrimoine historique (1702)"
+           data-cap-fr="📍 Fort Saint-Louis — Patrimoine historique (1702)"
+           data-cap-kr="📍 Fò Sen Lwi — Patrimwàn istorik (1702)"
+           data-cap-en="📍 Fort Saint-Louis — Historical Heritage (1702)"
            alt="Fort Saint-Louis, monument historique">
 
       <img class="slide"
            data-files="ft89.jpeg,./ft89.jpeg,img/ft89.jpeg,images/ft89.jpeg,ft89.jpg,img/ft89.jpg"
-           data-caption="📍 Vestiges historiques du Fort — Saint-Louis-du-Sud"
+           data-cap-fr="📍 Vestiges historiques du Fort — Saint-Louis-du-Sud"
+           data-cap-kr="📍 Rès istorik Fò a — Sen Lwi di Sid"
+           data-cap-en="📍 Historical Ruins of the Fort — Saint-Louis-du-Sud"
            alt="Vestiges du Fort Saint-Louis">
 
       <button type="button" class="slide-btn prev" id="slide-prev" aria-label="Photo précédente">&#10094;</button>
@@ -133,37 +141,215 @@
   <footer id="foot"></footer>
 
   <script>
-  window.PAGE = {
-    k: "accueil",
-    h: "Le portail citoyen du Grand Sud : informé, uni, acteur du développement.",
-    goText: "Espace citoyen électoral →",
-    sections: [
-      {
-        title: "Alertes & Numéros d'urgence",
-        desc: "Centre de Santé de Saint-Louis-du-Sud (Rue J.J. Dessalines) : +509 3742-5058 / +509 4260-9840 • Police Nationale (PNH) : 114 • Ambulance (CAN) : 115 • Vigilance météo : normale.",
-        kind: "text"
-      },
-      {
-        title: "À la une — Saint-Louis-du-Sud",
-        desc: "Suivi de la Route Nationale #2, préparatifs de la fête patronale (Saint Louis Roi de France, 25 août) et campagnes de santé communautaire.",
-        kind: "text"
-      },
-      {
-        title: "Baromètre citoyen",
-        desc: "Priorités les plus évoquées pour Saint-Louis-du-Sud et le Grand Sud. Cliquez sur une priorité pour participer au sondage :",
-        kind: "poll"
-      },
-      {
-        title: "Accès rapides",
-        desc: "",
-        kind: "quick"
-      }
-    ]
-  };
-
   (function(){
     /* ==========================================
-       1. CHAJMAN FOTO + KAROUSÈL OTOMATIK
+       1. DIKSYONÈ 3 LANG YO (FR, KR, EN)
+       ========================================== */
+    var LN = ["FR", "KR", "EN"];
+    var LANG_CODES = ["fr", "ht", "en"];
+    var lang = 0;
+    try {
+      var savedLang = parseInt(localStorage.getItem("lang"), 10);
+      if (savedLang >= 0 && savedLang <= 2) lang = savedLang;
+    } catch(e){}
+
+    var I18N = {
+      fr: {
+        pageTitle: "Accueil | SudHorison — Grand Sud (Saint-Louis-du-Sud)",
+        donText: "💛 Faites un don",
+        donWa: "https://wa.me/50939045395?text=Bonjour%20SudHorison%2C%20je%20souhaite%20soutenir%20le%20portail%20citoyen.",
+        portalPostal: "📍 <strong>Portail du Grand Sud</strong> — Code postal : HT 8320",
+        communeLabel: "Commune :",
+        activeTag: "(Active)",
+        soonTag: "(Bientôt)",
+        communePrep: function(name){ return "Le module pour " + name + " est en préparation. Commune active : Saint-Louis-du-Sud."; },
+        nav: [
+          { f: "index.html", k: "accueil", label: "Accueil" },
+          { f: "citoyen.html", k: "citoyen", label: "Espace Citoyen" },
+          { f: "actualites.html", k: "actualites", label: "Actualités" },
+          { f: "annuaire.html", k: "annuaire", label: "Annuaire" },
+          { f: "economie.html", k: "economie", label: "Économie" },
+          { f: "diaspora.html", k: "diaspora", label: "Diaspora" },
+          { f: "decouvrir.html", k: "decouvrir", label: "Découvrir" },
+          { f: "contact.html", k: "contact", label: "Contact" }
+        ],
+        heroH: "Le portail citoyen du Grand Sud : informé, uni, acteur du développement.",
+        goText: "Espace citoyen électoral →",
+        sections: [
+          {
+            title: "Alertes & Numéros d'urgence",
+            desc: "Centre de Santé de Saint-Louis-du-Sud (Rue J.J. Dessalines) : +509 3742-5058 / +509 4260-9840 • Police Nationale (PNH) : 114 • Ambulance (CAN) : 115 • Vigilance météo : normale.",
+            kind: "text"
+          },
+          {
+            title: "À la une — Saint-Louis-du-Sud",
+            desc: "Suivi de la Route Nationale #2, préparatifs de la fête patronale (Saint Louis Roi de France, 25 août) et campagnes de santé communautaire.",
+            kind: "text"
+          },
+          {
+            title: "Baromètre citoyen",
+            desc: "Priorités les plus évoquées pour Saint-Louis-du-Sud et le Grand Sud. Cliquez sur une priorité pour participer au sondage :",
+            kind: "poll"
+          },
+          {
+            title: "Accès rapides",
+            desc: "",
+            kind: "quick"
+          }
+        ],
+        needs: {
+          routes: "Routes & RN2",
+          sante: "Santé",
+          peche: "Pêche",
+          eau: "Eau potable",
+          education: "Éducation"
+        },
+        voteBtnPrefix: "Voter : ",
+        voteSaved: "Votre vote a été enregistré pour cette priorité.",
+        pollNote: "<strong>Note sur les chiffres :</strong> les pourcentages initiaux reflètent une estimation de départ basée sur les problématiques fréquemment évoquées en ligne et dans les discussions publiques autour de Saint-Louis-du-Sud et de la RN2 (routes, accès aux soins, pêche artisanale, eau potable et éducation), complétée en direct par les votes enregistrés sur ce navigateur.",
+        quick: {
+          urgences: "🚑 Urgences",
+          annuaire: "📒 Annuaire",
+          decouvrir: "🏰 Découvrir",
+          contribuer: "✉️ Contribuer"
+        },
+        footCopy: "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+        footMeta: "Initiative citoyenne locale — Les informations publiées à titre indicatif sont appelées à être vérifiées et complétées avec la communauté."
+      },
+
+      kr: {
+        pageTitle: "Akèy | SudHorison — Gran Sid (Sen Lwi di Sid)",
+        donText: "💛 Fè yon don",
+        donWa: "https://wa.me/50939045395?text=Bonjou%20SudHorison%2C%20mwen%20ta%20renmen%20sip%C3%B2te%20p%C3%B2tay%20sitwayen%20an.",
+        portalPostal: "📍 <strong>Pòtay Gran Sid la</strong> — Kòd postal : HT 8320",
+        communeLabel: "Komin :",
+        activeTag: "(Aktif)",
+        soonTag: "(Talè)",
+        communePrep: function(name){ return "Modil pou " + name + " ap prepare. Komin ki aktif kounye a : Sen Lwi di Sid."; },
+        nav: [
+          { f: "index.html", k: "accueil", label: "Akèy" },
+          { f: "citoyen.html", k: "citoyen", label: "Espas Sitwayen" },
+          { f: "actualites.html", k: "actualites", label: "Nouvèl" },
+          { f: "annuaire.html", k: "annuaire", label: "Anyè" },
+          { f: "economie.html", k: "economie", label: "Ekonomi" },
+          { f: "diaspora.html", k: "diaspora", label: "Dyaspora" },
+          { f: "decouvrir.html", k: "decouvrir", label: "Dekouvri" },
+          { f: "contact.html", k: "contact", label: "Kontak" }
+        ],
+        heroH: "Pòtay sitwayen Gran Sid la : enfòme, ini, aktè devlopman.",
+        goText: "Espas sitwayen elektoral →",
+        sections: [
+          {
+            title: "Alèt & Nimewo Ijans",
+            desc: "Sant Sante Sen Lwi di Sid (Ri J.J. Dessalines) : +509 3742-5058 / +509 4260-9840 • Lapolis Nasyonal (PNH) : 114 • Anbilans (CAN) : 115 • Vijilans meteyo : nòmal.",
+            kind: "text"
+          },
+          {
+            title: "Aktyalite — Sen Lwi di Sid",
+            desc: "Suivi Wout Nasyonal #2 a, preparasyon fèt patwonal la (Sen Lwi Wa Lafrans, 25 out) ak kanpay sante kominotè.",
+            kind: "text"
+          },
+          {
+            title: "Bawomèt Sitwayen",
+            desc: "Priyorite moun yo pi souvan site pou Sen Lwi di Sid ak Gran Sid la. Klike sou yon priyorite pou patisipe nan sondaj la :",
+            kind: "poll"
+          },
+          {
+            title: "Aksè Rapid",
+            desc: "",
+            kind: "quick"
+          }
+        ],
+        needs: {
+          routes: "Wout & RN2",
+          sante: "Sante",
+          peche: "Lapèch",
+          eau: "Dlo potab",
+          education: "Edikasyon"
+        },
+        voteBtnPrefix: "Vote : ",
+        voteSaved: "Vòt ou a anrejistre pou priyorite sa a.",
+        pollNote: "<strong>Nòt sou chif yo :</strong> pousantaj inisyal yo reflete yon estimasyon depa ki baze sou pwoblèm moun yo pi souvan pale sou entènèt ak nan diskisyon piblik alantou Sen Lwi di Sid ak RN2 (wout, aksè ak swen sante, lapèch atizanal, dlo potab ak edikasyon), epi li mete ajou an dirèk ak vòt ki anrejistre sou navigatè sa a.",
+        quick: {
+          urgences: "🚑 Ijans",
+          annuaire: "📒 Anyè",
+          decouvrir: "🏰 Dekouvri",
+          contribuer: "✉️ Kontribye"
+        },
+        footCopy: "© 2026 SudHorison · Pòtay sitwayen Gran Sid la (Sen Lwi di Sid)",
+        footMeta: "Inisyativ sitwayen lokal — Enfòmasyon ki pibliye kòm endikasyon yo la pou kominote a verifye epi konplete yo."
+      },
+
+      en: {
+        pageTitle: "Home | SudHorison — Grand South (Saint-Louis-du-Sud)",
+        donText: "💛 Donate",
+        donWa: "https://wa.me/50939045395?text=Hello%20SudHorison%2C%20I%20would%20like%20to%20support%20the%20citizen%20portal.",
+        portalPostal: "📍 <strong>Grand South Portal</strong> — Postal code: HT 8320",
+        communeLabel: "Municipality:",
+        activeTag: "(Active)",
+        soonTag: "(Soon)",
+        communePrep: function(name){ return "The module for " + name + " is in preparation. Active municipality: Saint-Louis-du-Sud."; },
+        nav: [
+          { f: "index.html", k: "accueil", label: "Home" },
+          { f: "citoyen.html", k: "citoyen", label: "Citizen Space" },
+          { f: "actualites.html", k: "actualites", label: "News" },
+          { f: "annuaire.html", k: "annuaire", label: "Directory" },
+          { f: "economie.html", k: "economie", label: "Economy" },
+          { f: "diaspora.html", k: "diaspora", label: "Diaspora" },
+          { f: "decouvrir.html", k: "decouvrir", label: "Discover" },
+          { f: "contact.html", k: "contact", label: "Contact" }
+        ],
+        heroH: "The citizen portal of the Grand South: informed, united, driving development.",
+        goText: "Electoral Citizen Space →",
+        sections: [
+          {
+            title: "Alerts & Emergency Numbers",
+            desc: "Saint-Louis-du-Sud Health Center (Rue J.J. Dessalines): +509 3742-5058 / +509 4260-9840 • National Police (PNH): 114 • Ambulance (CAN): 115 • Weather watch: normal.",
+            kind: "text"
+          },
+          {
+            title: "Headlines — Saint-Louis-du-Sud",
+            desc: "Monitoring National Route #2, preparations for the patronal feast (Saint Louis King of France, August 25), and community health campaigns.",
+            kind: "text"
+          },
+          {
+            title: "Citizen Barometer",
+            desc: "Most discussed priorities for Saint-Louis-du-Sud and the Grand South. Click on a priority to take part in the poll:",
+            kind: "poll"
+          },
+          {
+            title: "Quick Access",
+            desc: "",
+            kind: "quick"
+          }
+        ],
+        needs: {
+          routes: "Roads & RN2",
+          sante: "Health",
+          peche: "Fishing",
+          eau: "Drinking water",
+          education: "Education"
+        },
+        voteBtnPrefix: "Vote: ",
+        voteSaved: "Your vote has been recorded for this priority.",
+        pollNote: "<strong>Note on figures:</strong> initial percentages reflect a baseline estimate based on issues frequently raised online and in public discussions around Saint-Louis-du-Sud and RN2 (roads, healthcare access, artisanal fishing, drinking water, and education), updated live with votes recorded in this browser.",
+        quick: {
+          urgences: "🚑 Emergencies",
+          annuaire: "📒 Directory",
+          decouvrir: "🏰 Discover",
+          contribuer: "✉️ Contribute"
+        },
+        footCopy: "© 2026 SudHorison · Citizen portal of the Grand South (Saint-Louis-du-Sud)",
+        footMeta: "Local citizen initiative — Information published for guidance is meant to be verified and enriched together with the community."
+      }
+    };
+
+    function t() {
+      return I18N[LANG_CODES[lang]] || I18N.fr;
+    }
+
+    /* ==========================================
+       2. CHAJMAN FOTO + KAROUSÈL OTOMATIK
        ========================================== */
     var slides = document.querySelectorAll("#hero-slider .slide");
     var dotsContainer = document.getElementById("slide-dots");
@@ -176,6 +362,13 @@
     var slideInterval;
     var missingReport = [];
 
+    function updateSlideCaption() {
+      if (!captionEl || !slides[currentSlide]) return;
+      var code = LANG_CODES[lang];
+      var cap = slides[currentSlide].getAttribute("data-cap-" + code) || slides[currentSlide].getAttribute("data-cap-fr");
+      if (cap) captionEl.textContent = cap;
+    }
+
     function loadSmartImage(imgEl, callback) {
       var candidates = (imgEl.dataset.files || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean);
       var idx = 0;
@@ -187,7 +380,6 @@
             debugBox.innerHTML = "<strong>Atansyon :</strong> Gen foto lokal ki pa jwenn. Tcheke non fichye oswa dosye a :<br>• " + missingReport.join("<br>• ");
             debugBox.classList.add("show");
           }
-          // Fallback sou entènèt si disponib
           imgEl.onerror = null;
           imgEl.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Paysage_Saint-Louis-du-Sud.jpg/960px-Paysage_Saint-Louis-du-Sud.jpg";
           if (callback) callback(false);
@@ -230,9 +422,7 @@
         slides[currentSlide].classList.add("active");
         dots[currentSlide].classList.add("active");
 
-        if (captionEl && slides[currentSlide].dataset.caption) {
-          captionEl.textContent = slides[currentSlide].dataset.caption;
-        }
+        updateSlideCaption();
       }
 
       function nextSlide() { goToSlide(currentSlide + 1); }
@@ -252,29 +442,14 @@
     }
 
     /* ==========================================
-       2. LOJIK PAJ LA (LANG, SONDAGE, COMMUNE)
+       3. LOJIK PAJ LA (SONDAJ, KOMIN, RENDU 3 LANG)
        ========================================== */
-    var LN = ["FR", "KR", "EN"];
-    var lang = 0;
-    try { lang = parseInt(localStorage.getItem("lang"), 10) || 0; } catch(e){}
-
-    var NAV_ITEMS = [
-      { f: "index.html", k: "accueil", label: "Accueil" },
-      { f: "citoyen.html", k: "citoyen", label: "Espace Citoyen" },
-      { f: "actualites.html", k: "actualites", label: "Actualités" },
-      { f: "annuaire.html", k: "annuaire", label: "Annuaire" },
-      { f: "economie.html", k: "economie", label: "Économie" },
-      { f: "diaspora.html", k: "diaspora", label: "Diaspora" },
-      { f: "decouvrir.html", k: "decouvrir", label: "Découvrir" },
-      { f: "contact.html", k: "contact", label: "Contact" }
-    ];
-
     var BASE_NEEDS = [
-      { id: "routes", label: "Routes & RN2", baseScore: 82 },
-      { id: "sante", label: "Santé", baseScore: 74 },
-      { id: "peche", label: "Pêche", baseScore: 61 },
-      { id: "eau", label: "Eau potable", baseScore: 55 },
-      { id: "education", label: "Éducation", baseScore: 48 }
+      { id: "routes", baseScore: 82 },
+      { id: "sante", baseScore: 74 },
+      { id: "peche", baseScore: 61 },
+      { id: "eau", baseScore: 55 },
+      { id: "education", baseScore: 48 }
     ];
 
     var STORAGE_POLL_KEY = "sudhorison_poll_sls_v1";
@@ -305,6 +480,7 @@
     }
 
     function computeBars(){
+      var dict = t();
       var votes = loadVotes();
       var totalVotes = Object.keys(votes).reduce(function(sum, k){ return sum + votes[k]; }, 0);
       return BASE_NEEDS.map(function(item){
@@ -312,7 +488,7 @@
         var pct = Math.min(100, item.baseScore + extra);
         return {
           id: item.id,
-          label: item.label,
+          label: dict.needs[item.id] || item.id,
           pct: pct,
           votes: votes[item.id]
         };
@@ -328,7 +504,7 @@
       votes[id] = (votes[id] || 0) + 1;
       saveVotes(votes);
       setUserVote(id);
-      renderPage("Votre vote a été enregistré pour cette priorité.");
+      renderPage(t().voteSaved);
     };
 
     var communeSelect = document.getElementById("commune-select");
@@ -336,12 +512,30 @@
     var communeNoticeText = document.getElementById("commune-notice-text");
     var communeNoticeClose = document.getElementById("commune-notice-close");
 
+    function updateCommuneOptions() {
+      if (!communeSelect) return;
+      var dict = t();
+      var communes = [
+        { val: "sls", name: "Saint-Louis-du-Sud", active: true },
+        { val: "cayes", name: "Les Cayes", active: false },
+        { val: "aquin", name: "Aquin", active: false },
+        { val: "cavaillon", name: "Cavaillon", active: false },
+        { val: "jeremie", name: "Jérémie", active: false },
+        { val: "miragoane", name: "Miragoâne", active: false }
+      ];
+      communeSelect.innerHTML = communes.map(function(c){
+        return '<option value="' + c.val + '"' + (c.active ? ' selected' : '') + '>' +
+          c.name + ' ' + (c.active ? dict.activeTag : dict.soonTag) +
+        '</option>';
+      }).join("");
+    }
+
     if(communeSelect){
       communeSelect.addEventListener("change", function(){
         if(this.value !== "sls"){
-          var chosenName = this.options[this.selectedIndex].text.replace(/\s*\(Bientôt\)/, "");
+          var chosenName = this.options[this.selectedIndex].text.replace(/\s*\([^)]+\)/, "");
           if(communeNoticeText){
-            communeNoticeText.textContent = "Le module pour " + chosenName + " est en préparation. Commune active : Saint-Louis-du-Sud.";
+            communeNoticeText.textContent = t().communePrep(chosenName);
           }
           if(communeNotice) communeNotice.classList.add("show");
           this.value = "sls";
@@ -358,8 +552,26 @@
     }
 
     function renderPage(statusMessage){
-      var p = window.PAGE;
-      document.documentElement.lang = "fr";
+      var dict = t();
+      var currentKey = "accueil";
+
+      document.documentElement.lang = LANG_CODES[lang];
+      document.title = dict.pageTitle;
+
+      var donEl = document.getElementById("don");
+      if (donEl) {
+        donEl.textContent = dict.donText;
+        donEl.href = dict.donWa;
+      }
+
+      var portalEl = document.getElementById("portal-postal");
+      if (portalEl) portalEl.innerHTML = dict.portalPostal;
+
+      var communeLbl = document.getElementById("commune-label");
+      if (communeLbl) communeLbl.textContent = dict.communeLabel;
+
+      updateCommuneOptions();
+      updateSlideCaption();
 
       var langEl = document.getElementById("lang");
       if(langEl){
@@ -371,15 +583,15 @@
 
       var navEl = document.getElementById("nav");
       if(navEl){
-        navEl.innerHTML = NAV_ITEMS.map(function(item){
-          var active = item.k === p.k;
+        navEl.innerHTML = dict.nav.map(function(item){
+          var active = item.k === currentKey;
           return '<a href="' + item.f + '" class="' + (active ? "on" : "") + '"' + (active ? ' aria-current="page"' : '') + '>' + item.label + '</a>';
         }).join("");
       }
 
       var heroEl = document.getElementById("hero-title");
       if(heroEl){
-        heroEl.innerHTML = '<h1>' + p.h + '</h1><a class="btn" href="citoyen.html">' + p.goText + '</a>';
+        heroEl.innerHTML = '<h1>' + dict.heroH + '</h1><a class="btn" href="citoyen.html">' + dict.goText + '</a>';
       }
 
       var appEl = document.getElementById("app");
@@ -387,7 +599,7 @@
         var userVote = getUserVote();
         var bars = computeBars();
 
-        appEl.innerHTML = p.sections.map(function(sec){
+        appEl.innerHTML = dict.sections.map(function(sec){
           var desc = sec.desc ? '<p>' + sec.desc + '</p>' : '';
           var extra = "";
 
@@ -396,11 +608,11 @@
               return '<div class="bar"><span>' + b.label + ' — ' + b.pct + '%</span><div><i style="width:' + b.pct + '%"></i></div></div>';
             }).join("");
 
-            extra += '<div class="poll-actions" role="group" aria-label="Voter pour une priorité">' +
+            extra += '<div class="poll-actions" role="group" aria-label="Voter">' +
               bars.map(function(b){
                 var isVoted = userVote === b.id;
                 return '<button type="button" class="poll-btn ' + (isVoted ? "voted" : "") + '" aria-pressed="' + isVoted + '" onclick="window.__voteNeed(\'' + b.id + '\')">' +
-                  (isVoted ? "✓ " : "") + 'Voter : ' + b.label +
+                  (isVoted ? "✓ " : "") + dict.voteBtnPrefix + b.label +
                 '</button>';
               }).join("") +
             '</div>';
@@ -409,13 +621,13 @@
               extra += '<div class="poll-status" role="status" aria-live="polite">' + statusMessage + '</div>';
             }
 
-            extra += '<p class="poll-note"><strong>Note sur les chiffres :</strong> les pourcentages initiaux reflètent une estimation de départ basée sur les problématiques fréquemment évoquées en ligne et dans les discussions publiques autour de Saint-Louis-du-Sud et de la RN2 (routes, accès aux soins, pêche artisanale, eau potable et éducation), complétée en direct par les votes enregistrés sur ce navigateur.</p>';
+            extra += '<p class="poll-note">' + dict.pollNote + '</p>';
           } else if(sec.kind === "quick"){
             extra = '<div class="quick-row">' +
-              '<a class="btn" href="annuaire.html">🚑 Urgences</a>' +
-              '<a class="btn" href="annuaire.html">📒 Annuaire</a>' +
-              '<a class="btn" href="decouvrir.html">🏰 Découvrir</a>' +
-              '<a class="btn" href="contact.html">✉️ Contribuer</a>' +
+              '<a class="btn" href="annuaire.html">' + dict.quick.urgences + '</a>' +
+              '<a class="btn" href="annuaire.html">' + dict.quick.annuaire + '</a>' +
+              '<a class="btn" href="decouvrir.html">' + dict.quick.decouvrir + '</a>' +
+              '<a class="btn" href="contact.html">' + dict.quick.contribuer + '</a>' +
             '</div>';
           }
 
@@ -426,8 +638,8 @@
       var footEl = document.getElementById("foot");
       if(footEl){
         footEl.innerHTML =
-          '<div class="copy">© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)</div>' +
-          '<div class="foot-meta">Initiative citoyenne locale — Les informations publiées à titre indicatif sont appelées à être vérifiées et complétées avec la communauté.</div>';
+          '<div class="copy">' + dict.footCopy + '</div>' +
+          '<div class="foot-meta">' + dict.footMeta + '</div>';
       }
     }
 
