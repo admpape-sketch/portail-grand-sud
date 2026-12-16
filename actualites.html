@@ -11,6 +11,19 @@
 
   <link id="main-css" rel="stylesheet" href="style.css"
         onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
+
+  <style>
+    .news-feed{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+    .news-item{background:rgba(15,23,42,.03);border:1px solid var(--bd,rgba(0,0,0,.1));border-left:4px solid #c2410c;border-radius:12px;padding:14px 16px}
+    .news-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:3px 8px;border-radius:999px;background:rgba(194,65,12,.12);color:#c2410c;margin-bottom:6px}
+    .news-item h3{margin:0 0 8px;font-size:16px;line-height:1.35}
+    .news-item p{margin:0 0 8px;line-height:1.55}
+    .news-item ol{margin:6px 0 10px 20px;padding:0;line-height:1.55}
+    .news-item li{margin-bottom:6px}
+    .news-loc{font-size:13px;background:rgba(11,94,215,.06);border-radius:8px;padding:6px 10px;margin:8px 0;line-height:1.45}
+    .news-ref{margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd,rgba(0,0,0,.15));font-size:12px;opacity:.9;line-height:1.45}
+    .news-ref strong{font-weight:700}
+  </style>
 </head>
 
 <body data-page="actualites" class="p-actualites">
@@ -21,6 +34,46 @@
   <noscript>Ce portail nécessite JavaScript.</noscript>
 
   <script>
+  var NEWS_2026_HTML =
+    '<div class="news-feed">' +
+
+      '<article class="news-item">' +
+        '<span class="news-badge">1. Agriculture et Élevage · 2026</span>' +
+        '<h3>Soutien aux agriculteurs de la commune</h3>' +
+        '<p>La commune de Saint-Louis-du-Sud fait partie des 32 communes bénéficiaires du <strong>Projet d\'Agriculture Résiliente</strong> (mené par le Ministère de l\'Agriculture – MARDR – avec l\'IICA/GIRADEL). Ce projet distribue du bétail (caprins, porcins) et des formations sanitaires pour relancer l\'élevage familial, ainsi que des équipements post-récolte afin de réduire les pertes alimentaires et d\'augmenter les revenus des producteurs de la zone (la distribution des kits techniques s\'étend jusqu\'en octobre 2026).</p>' +
+        '<div class="news-loc"><strong>📍 Où :</strong> Directement dans la commune de Saint-Louis-du-Sud (ainsi que dans plusieurs autres communes du département du Sud comme Cavaillon, Aquin et Chantal).</div>' +
+        '<div class="news-ref"><strong>Sources pour vérifier :</strong> Ministère de l\'Agriculture (MARDR) – Redynamiser l\'élevage familial • HaitiLibre (4 août 2026) – Don d\'équipements post-récolte.</div>' +
+      '</article>' +
+
+      '<article class="news-item">' +
+        '<span class="news-badge">2. Culture et Jeunesse · Décembre 2026</span>' +
+        '<h3>Construction d\'un Centre Culturel et Numérique</h3>' +
+        '<p>L\'association <strong>Actions pour Haïti (APH)</strong> (présidée par Anne-Louise Mesadieu) finance la construction d\'une <strong>Maison de la Jeunesse, de la Culture et de la Francophonie</strong> destinée aux jeunes de Saint-Louis-du-Sud. Ce projet — soutenu par l\'artiste Dener Céide (originaire de la commune) et la PDG du Rhum Barbancourt, Delphine Gardère — offrira un espace de lecture, de formation au numérique et d\'activités culturelles.</p>' +
+        '<div class="news-loc"><strong>📍 Où :</strong> La construction du centre se fait à Saint-Louis-du-Sud (Haïti), tandis que le gala caritatif de levée de fonds a été organisé à Paris (France) en décembre 2026.</div>' +
+        '<div class="news-ref"><strong>Source pour vérifier :</strong> AfricaPresse.Paris (15 décembre 2026).</div>' +
+      '</article>' +
+
+      '<article class="news-item">' +
+        '<span class="news-badge">3. Développement Économique et Infrastructures · Février – Octobre 2026</span>' +
+        '<h3>Le Port et les Routes</h3>' +
+        '<ol>' +
+          '<li><strong>Promotion internationale du Port (Octobre 2026) :</strong> Après l\'inauguration du port début 2025, le Ministère des Travaux Publics (MTPTC) a présenté le développement du Port de Saint-Louis-du-Sud comme l\'un des principaux projets d\'investissement stratégiques pour le commerce et la logistique en Haïti lors du forum international <em>LAC Transport Forum 2026</em>.</li>' +
+          '<li><strong>Réhabilitation des Routes et Ponts (Février – Août 2026) :</strong> Le projet <strong>Corridors Résilients (RECOP)</strong> (financé à hauteur de 80,6 millions de dollars par la Banque mondiale) est entré en vigueur en 2026 pour renforcer les routes rurales, les ponts et les axes reliant Saint-Louis-du-Sud au reste du Grand Sud, facilitant ainsi le transport des produits agricoles et l\'accès au port.</li>' +
+        '</ol>' +
+        '<div class="news-loc"><strong>📍 Où :</strong> Les infrastructures portuaires et routières se situent directement à Saint-Louis-du-Sud et dans le département du Sud ; le forum international s\'est tenu à Miami (États-Unis).</div>' +
+        '<div class="news-ref"><strong>Sources pour vérifier :</strong> HaitiLibre (3 octobre 2026) – LAC Transport Forum 2026 • Ministère des Travaux Publics (MTPTC) – Plan du Projet Corridors Résilients (Août 2026).</div>' +
+      '</article>' +
+
+      '<article class="news-item">' +
+        '<span class="news-badge">4. Culture et Fête Patronale · Août 2026</span>' +
+        '<h3>Prestations Musicales (La Saint-Louis)</h3>' +
+        '<p>À l\'occasion de la fête patronale de la commune (la Saint-Louis, au mois d\'août), de grands orchestres tels que l\'<strong>Orchestre Tropicana d\'Haïti</strong> se sont produits en direct dans la ville en août 2026, apportant une forte animation culturelle et des retombées économiques directes pour les petits commerçants locaux.</p>' +
+        '<div class="news-loc"><strong>📍 Où :</strong> Directement dans la ville de Saint-Louis-du-Sud.</div>' +
+        '<div class="news-ref"><strong>Source pour vérifier :</strong> Vidéo du concert de l\'Orchestre Tropicana d\'Haïti – Saint-Louis-du-Sud (Août 2026).</div>' +
+      '</article>' +
+
+    '</div>';
+
   window.PAGE = {
    "k": "actualites",
    "n": ["Actualités", "Nouvèl", "News"],
@@ -33,10 +86,15 @@
     [
      ["Fil d’actualités (Espace éditorial)", "Fil nouvèl (Espas editoryal)", "News feed (Editorial space)"],
      [
-      "Nouvelles vérifiées du centre-ville et des sections communales publiées par nos correspondants.",
-      "Nouvèl verifye ki soti nan sant vil la ak nan seksyon kominal yo, pibliye pa korespondan nou yo.",
-      "Verified news from the town center and communal sections published by our correspondents."
-     ]
+      "Actualités positives concernant la commune de Saint-Louis-du-Sud en 2026, avec la précision des lieux et les sources de vérification :",
+      "Nouvèl pozitif konsènan komin Sen Lwi di Sid nan ane 2026, ak presizyon lye yo ak sous verifikasyon yo :",
+      "Positive news regarding the commune of Saint-Louis-du-Sud in 2026, with locations and verification sources:"
+     ],
+     {
+       "fr": NEWS_2026_HTML,
+       "kr": NEWS_2026_HTML,
+       "en": NEWS_2026_HTML
+     }
     ],
     [
      ["Alertes routières & météo", "Alèt wout & meteyo", "Road & weather alerts"],
@@ -83,8 +141,9 @@
     };
 
     var LN = ["FR", "KR", "EN"];
+    var LANG_KEYS = ["fr", "kr", "en"];
     var lang = 0;
-    try { lang = parseInt(localStorage.getItem("lang")) || 0; } catch(e){}
+    try { lang = parseInt(localStorage.getItem("lang"), 10) || 0; } catch(e){}
 
     var NAV_ITEMS = [
       { f: "index.html", k: "accueil", n: ["Accueil", "Akèy", "Home"] },
@@ -134,7 +193,8 @@
       var appEl = document.getElementById("app");
       if(appEl){
         var cardsHtml = p.s.map(function(sec, idx){
-          return '<div class="card"><h2><span class="ico">' + (ICONS[idx] || "•") + '</span>' + t(sec[0]) + '</h2><p>' + t(sec[1]) + '</p></div>';
+          var extraHtml = sec[2] ? (sec[2][LANG_KEYS[lang]] || sec[2].fr || "") : "";
+          return '<div class="card"><h2><span class="ico">' + (ICONS[idx] || "•") + '</span>' + t(sec[0]) + '</h2><p>' + t(sec[1]) + '</p>' + extraHtml + '</div>';
         }).join("");
 
         appEl.innerHTML =
