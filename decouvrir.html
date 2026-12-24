@@ -11,6 +11,82 @@
 
   <link id="main-css" rel="stylesheet" href="style.css"
         onerror="if(!this.dataset.alt){this.dataset.alt='1';this.href='css/style.css';}">
+
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: rgba(15, 23, 42, .08);
+      border: 1px solid var(--bd, rgba(0, 0, 0, .1));
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .25s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, .92);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    }
+    .lb-btn {
+      position: fixed;
+      background: rgba(255, 255, 255, .15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .3);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-close { top: 18px; right: 18px; }
+    .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-count {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(0, 0, 0, .5);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+  </style>
 </head>
 
 <body data-page="decouvrir" class="p-decouvrir">
@@ -18,6 +94,15 @@
   <div id="top"></div>
   <main id="app"></main>
   <footer id="foot"></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie photo">
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Fermer">&times;</button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Photo précédente">&#10094;</button>
+    <img id="lb-img" src="" alt="Photo Saint-Louis-du-Sud">
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Photo suivante">&#10095;</button>
+    <div class="lb-count" id="lb-count"></div>
+  </div>
+
   <noscript>Ce portail nécessite JavaScript.</noscript>
 
   <script>
@@ -100,6 +185,13 @@
      ]
     ]
    ],
+   "gallery": [
+    "san1.jpeg", "san2.jpeg", "san3.jpeg", "san4.jpeg",
+    "san5.jpeg", "san6.jpeg", "san7.jpeg", "san8.jpeg",
+    "san9.jpeg", "san0.jpeg", "san11.jpeg", "san12.jpeg",
+    "san13.jpeg", "san14.jpeg", "san15.jpeg", "san16.jpeg",
+    "san17.jpeg", "t1.jpeg"
+   ],
    "sources": [
     ["Bulletin no 15 de l’ISPAN (2010)", "https://www.haitidocs.org/doc/ispan-bulletin-2010-08?lang=fr"],
     ["Visit Haiti — Fort des Oliviers", "https://visithaiti.com/fr/histoire-patrimoine/le-fort-des-oliviers/"],
@@ -143,6 +235,12 @@
     var ICONS = ["🏝️", "🏰", "⚓", "🗺️", "👥", "🌊", "🎶", "🧭"];
     var DON_TXT = ["💛 Faites un don", "💛 Fè yon don", "💛 Donate"];
     var PILOT_TXT = ["Commune pilote", "Komin pilòt", "Pilot commune"];
+    var GAL_TITLE = ["Galerie photos — Saint-Louis-du-Sud", "Galri foto — Sen Lwi di Sid", "Photo gallery — Saint-Louis-du-Sud"];
+    var GAL_DESC = [
+      "Cliquez sur une photo pour l’agrandir.",
+      "Klike sou yon foto pou agrandi l.",
+      "Click any photo to enlarge it."
+    ];
     var SRC_LBL = ["Sources", "Sous", "Sources"];
     var FOOT_TXT = [
       "© 2026 SudHorizon · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
@@ -151,6 +249,40 @@
     ];
 
     function t(arr){ return arr ? arr[lang] : ""; }
+
+    var lbIdx = 0;
+    var lbEl = document.getElementById("lightbox");
+    var lbImg = document.getElementById("lb-img");
+    var lbCount = document.getElementById("lb-count");
+
+    function openLightbox(i){
+      var list = window.PAGE.gallery || [];
+      if(!list.length || !lbEl) return;
+      lbIdx = (i + list.length) % list.length;
+      lbImg.src = list[lbIdx];
+      lbImg.alt = "Saint-Louis-du-Sud — Photo " + (lbIdx + 1);
+      lbCount.textContent = (lbIdx + 1) + " / " + list.length;
+      lbEl.classList.add("open");
+    }
+
+    function closeLightbox(){
+      if(lbEl) lbEl.classList.remove("open");
+    }
+
+    window.__openLb = openLightbox;
+
+    if(document.getElementById("lb-close")){
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      document.getElementById("lb-prev").addEventListener("click", function(){ openLightbox(lbIdx - 1); });
+      document.getElementById("lb-next").addEventListener("click", function(){ openLightbox(lbIdx + 1); });
+      lbEl.addEventListener("click", function(e){ if(e.target === lbEl) closeLightbox(); });
+      document.addEventListener("keydown", function(e){
+        if(!lbEl.classList.contains("open")) return;
+        if(e.key === "Escape") closeLightbox();
+        if(e.key === "ArrowLeft") openLightbox(lbIdx - 1);
+        if(e.key === "ArrowRight") openLightbox(lbIdx + 1);
+      });
+    }
 
     function renderDecouvrir(){
       var p = window.PAGE;
@@ -185,6 +317,20 @@
           return "<div class=\"card\"><h2><span class=\"ico\">" + (ICONS[idx] || "•") + "</span>" + t(sec[0]) + "</h2><p>" + t(sec[1]) + "</p></div>";
         }).join("");
 
+        var galleryHtml =
+          "<div class=\"card wide\">" +
+            "<h2><span class=\"ico\">📷</span>" + t(GAL_TITLE) + "</h2>" +
+            "<p>" + t(GAL_DESC) + "</p>" +
+            "<div class=\"gallery-grid\">" +
+              p.gallery.map(function(file, idx){
+                return "<div class=\"gallery-item\" onclick=\"window.__openLb(" + idx + ")\">" +
+                  "<img src=\"" + file + "\" alt=\"Saint-Louis-du-Sud " + (idx + 1) + "\" loading=\"lazy\" " +
+                  "onerror=\"if(!this.dataset.sub){this.dataset.sub='1';this.src='img/" + file + "';}\">" +
+                "</div>";
+              }).join("") +
+            "</div>" +
+          "</div>";
+
         var sourcesHtml = "<p class=\"src\"><b>" + t(SRC_LBL) + " :</b> " + p.sources.map(function(s){
           return "<a href=\"" + s[1] + "\" target=\"_blank\" rel=\"noopener\">" + s[0] + "</a>";
         }).join(" · ") + "</p>";
@@ -197,7 +343,7 @@
               "<div class=\"facts\">" + factsHtml + "</div>" +
             "</div>" +
           "</section>" +
-          "<div id=\"cards\" class=\"cards\">" + cardsHtml + "</div>" +
+          "<div id=\"cards\" class=\"cards\">" + cardsHtml + galleryHtml + "</div>" +
           sourcesHtml;
       }
 
