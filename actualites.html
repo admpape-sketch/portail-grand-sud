@@ -32,6 +32,7 @@
     .obituary-card{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
     .obituary-photo{width:112px;height:132px;object-fit:cover;border-radius:10px;border:1px solid var(--bd,rgba(0,0,0,.15));flex:none;background:#e2e8f0}
     .obituary-body{flex:1;min-width:220px}
+    .obituary-note{font-size:12px;opacity:.88;margin-top:8px}
   </style>
 </head>
 
@@ -133,13 +134,14 @@
     '<div class="news-feed">' +
       '<article class="news-item obituary-box">' +
         '<span class="news-badge obituary">Avis de décès · Hommage communautaire</span>' +
-        '<h3>Disparition d\'Yvelande — Une grande perte pour Saint-Louis-du-Sud</h3>' +
+        '<h3>Disparition d\'Yvenande Pierre et de Marie Gilberte Petit — Une grande perte pour Saint-Louis-du-Sud</h3>' +
         '<div class="obituary-card">' +
-          '<img class="obituary-photo" src="yvelande.jpeg" alt="Yvelande" ' +
-          'onerror="if(!this.dataset.alt1){this.dataset.alt1=\'1\';this.src=\'img/yvelande.jpeg\';}else if(!this.dataset.alt2){this.dataset.alt2=\'1\';this.src=\'yvelande.jpg\';}else{this.style.display=\'none\';}">' +
+          '<img class="obituary-photo" src="Yvenande.jpeg" alt="Yvenande Pierre" ' +
+          'onerror="var f=[\'img/Yvenande.jpeg\',\'yvenande.jpeg\',\'img/yvenande.jpeg\',\'yvenande.jpg\'];var i=+(this.dataset.fi||0);if(i<f.length){this.dataset.fi=i+1;this.src=f[i];}else{this.style.display=\'none\';}">' +
           '<div class="obituary-body">' +
-            '<p>La commune de Saint-Louis-du-Sud a perdu quelqu\'un qui lui était cher. Le départ d\'<strong>Yvelande</strong> représente une grande perte pour la communauté locale, ses proches et tous ceux qui ont partagé son chemin.</p>' +
-            '<p>SudHorizon adresse ses condoléances les plus sincères à sa famille, à ses amis et à l\'ensemble des habitants éprouvés par ce deuil.</p>' +
+            '<p>La commune de Saint-Louis-du-Sud a perdu deux personnes qui lui étaient chères. Les départs d\'<strong>Yvenande Pierre</strong> et de <strong>Marie Gilberte Petit</strong> représentent une grande perte pour la communauté locale, leurs proches et tous ceux qui ont partagé leur chemin.</p>' +
+            '<p>En ces moments douloureux, <strong>SudHorizon</strong> adresse ses condoléances les plus sincères à leurs familles, à leurs amis et à l\'ensemble des habitants éprouvés par ce deuil. Que leurs âmes reposent en paix.</p>' +
+            '<p class="obituary-note"><em>Pour toute rectification, précision ou demande liée à cet hommage, les familles peuvent contacter la rédaction via <a href="contact.html">Contact</a>.</em></p>' +
           '</div>' +
         '</div>' +
       '</article>' +
