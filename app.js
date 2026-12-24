@@ -20,9 +20,43 @@ function sub(m){
 function tiles(){
  var n=function(k){return NAV.filter(function(x){return x.k==k})[0]};
  return '<div class="tiles">'+[["🚑",UI.urg,"annuaire"],["📒",n("annuaire").n,"annuaire"],["📰",n("actualites").n,"actualites"],["🗳️",n("citoyen").n,"citoyen"],["🏝️",n("decouvrir").n,"decouvrir"],["✉️",n("contact").n,"contact"]].map(function(x){return '<a class="tile" href="'+x[2]+'.html"><i>'+x[0]+'</i>'+t(x[1])+'</a>'}).join("")+'</div>'}
+function imgCandidates(file){
+ var b=file.replace(/\.(jpe?g|png|webp)$/i,"");
+ return [file,b+".jpg",b+".jpeg",b+".JPG","img/"+file,"img/"+b+".jpg","img/"+b+".jpeg"];
+}
+function loadGalleryImgs(list){
+ var els=document.querySelectorAll("#app .gallery-item img[data-file]");
+ els.forEach(function(img,idx){
+  var file=img.dataset.file||(list&&list[idx])||"";
+  var urls=imgCandidates(file),i=0;
+  function next(){
+   if(i>=urls.length){
+    if(img.parentElement){
+     img.parentElement.textContent="404: "+file;
+    }
+    return;
+   }
+   var u=urls[i++];
+   img.onload=function(){img.dataset.resolvedSrc=u};
+   img.onerror=next;
+   img.src=u;
+  }
+  next();
+ });
+}
+function renderGallery(p){
+ var list=(p&&p.gallery)||(window.PAGE&&window.PAGE.gallery);
+ if(!list||!list.length)return"";
+ var ttl=["Galerie photos — Saint-Louis-du-Sud","Galri foto — Sen Lwi di Sid","Photo gallery — Saint-Louis-du-Sud"][lang]||"Galerie photos";
+ var desc=["Cliquez sur une photo pour l’agrandir.","Klike sou yon foto pou agrandi l.","Click any photo to enlarge it."][lang]||"";
+ return '<div class="card wide"><h2><span class="ico">📷</span>'+ttl+'</h2><p>'+desc+'</p><div class="gallery-grid">'+
+  list.map(function(file,idx){
+   return '<div class="gallery-item" data-idx="'+idx+'" onclick="window.__openLb&&window.__openLb('+idx+')"><img data-file="'+file+'" alt="'+file+'" loading="lazy"></div>';
+  }).join("")+'</div></div>';
+}
 function render(){
  var k=document.body.dataset.page||"accueil",c=C(),ids=Object.keys(COMMUNES),nm=t(c.name),nv=NAV.filter(function(x){return x.k==k})[0];
- var p=(c.pages&&c.pages[k])||COMMON.pages[k]||{n:nv.n,h:nv.n,s:[[UI.nopT,UI.nopB]]};
+ var p=(c.pages&&c.pages[k])||COMMON.pages[k]||window.PAGE||{n:nv.n,h:nv.n,s:[[UI.nopT,UI.nopB]]};
  document.documentElement.lang=["fr","ht","en"][lang];document.body.className="p-"+k;
  document.title=t(p.n)+" | "+SITE.name+" — "+nm;
  var comm=ids.length>1?'<span>📍</span><select aria-label="Commune" onchange="setCommune(this.value)">'+ids.map(function(i){return '<option value="'+i+'"'+(i==cc?" selected":"")+'>'+t(COMMUNES[i].name)+'</option>'}).join("")+'</select>':'<span>📍 <b>'+nm+'</b></span><em>'+t(UI.pilot)+'</em>';
@@ -39,9 +73,11 @@ function render(){
   if(x=="wall")b+='<p><small>'+t(UI.ex)+'</small></p>'+c.wall.map(function(w){return '<blockquote>'+t(w[0])+'<br><small>'+w[1]+'</small></blockquote>'}).join("");
   if(x=="quick")b+=tiles();
   h+='<div class="card'+(x?" wide":"")+'"><h2><span class="ico">'+(ic[i]||"•")+'</span>'+t(s[0])+'</h2>'+b+'</div>'});
+ if(k=="decouvrir")h+=renderGallery(p);
  h+='</div>';
  if(p.sources)h+='<p class="src"><b>'+t(UI.src)+' :</b> '+p.sources.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>'}).join(" · ")+'</p>';
  $("app").innerHTML=h;
+ if(k=="decouvrir")loadGalleryImgs((p&&p.gallery)||(window.PAGE&&window.PAGE.gallery));
  $("foot").innerHTML='<div class="fg"><div><b>🌊 '+SITE.name+'</b>'+t(UI.fabout)+'</div><div><b>'+t(UI.fnav)+'</b>'+NAV.map(function(x){return '<a href="'+x.f+'.html">'+x.i+' '+t(x.n)+'</a>'}).join("")+'</div><div><b>'+t(UI.fcon)+'</b><a target="_blank" rel="noopener" href="https://wa.me/'+SITE.wa+'">💬 WhatsApp +509 3904 5395</a><a target="_blank" rel="noopener" href="https://wa.me/'+SITE.wa+'">'+t(UI.don)+'</a></div></div><div class="copy">© 2026 '+SITE.name+' · '+SITE.by+'</div>';
 }
 function boot(){var l=SITE.communes,n=0;l.forEach(function(id){var s=document.createElement("script");s.src="communes/"+id+".js";s.onload=s.onerror=function(){if(++n==l.length&&Object.keys(COMMUNES).length)render()};document.head.appendChild(s)})}
