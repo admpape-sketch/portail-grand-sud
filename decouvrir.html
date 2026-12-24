@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Découvrir | SudHorison — Saint-Louis-du-Sud</title>
-  <meta name="description" content="SudHorison : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
+  <title>Découvrir | SudHorizon — Saint-Louis-du-Sud</title>
+  <meta name="description" content="SudHorizon : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
   <meta name="theme-color" content="#a16207">
   <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
   <link rel="apple-touch-icon" href="vil.jpg">
@@ -86,9 +86,9 @@
     [
      ["Culture, gastronomie et vie communautaire", "Kilti, gastronomi ak lavi kominotè", "Culture, cuisine & community life"],
      [
-      "La fête patronale de Saint-Louis, célébrée le 25 août selon les usages locaux, fait partie des rendez-vous de la vie communautaire. La pêche, l’agriculture, le commerce et les échanges de proximité contribuent à l’économie et aux pratiques quotidiennes de la commune. La cuisine du littoral haïtien met souvent à l’honneur les produits de la mer et les produits agricoles locaux. SudHorison invite les habitants et les personnes originaires de la commune à documenter les traditions, les artistes, les récits familiaux et les savoir-faire, en indiquant les sources et les témoignages recueillis.",
-      "Fèt patwonal Sen Lwi, ki selebre 25 out dapre tradisyon lokal yo, fè pati gwo randevou lavi kominotè a. Lapèch, agrikilti, komès ak echanj pwoksimite kontribye nan ekonomi ak pratik chak jou komin nan. Gastronomi litoral ayisyen an mete pwodui lanmè ak pwodui agrikòl lokal yo anpil an valè. SudHorison envite moun ki abite nan komin nan ak moun ki soti ladan l dokimante tradisyon, atis, istwa familyal ak konesans lokal yo, toutpandan yo endike sous ak temwayaj yo rasanble.",
-      "The patron-saint festival of Saint-Louis, celebrated on August 25 according to local tradition, is a key community gathering. Fishing, agriculture, trade, and local exchange shape the commune's economy and daily life. Haitian coastal cuisine highlights seafood and local farm products. SudHorison invites residents and natives of the commune to document traditions, artists, family histories, and local know-how, citing sources and testimonies gathered."
+      "La fête patronale de Saint-Louis, célébrée le 25 août selon les usages locaux, fait partie des rendez-vous de la vie communautaire. La pêche, l’agriculture, le commerce et les échanges de proximité contribuent à l’économie et aux pratiques quotidiennes de la commune. La cuisine du littoral haïtien met souvent à l’honneur les produits de la mer et les produits agricoles locaux. SudHorizon invite les habitants et les personnes originaires de la commune à documenter les traditions, les artistes, les récits familiaux et les savoir-faire, en indiquant les sources et les témoignages recueillis.",
+      "Fèt patwonal Sen Lwi, ki selebre 25 out dapre tradisyon lokal yo, fè pati gwo randevou lavi kominotè a. Lapèch, agrikilti, komès ak echanj pwoksimite kontribye nan ekonomi ak pratik chak jou komin nan. Gastronomi litoral ayisyen an mete pwodui lanmè ak pwodui agrikòl lokal yo anpil an valè. SudHorizon envite moun ki abite nan komin nan ak moun ki soti ladan l dokimante tradisyon, atis, istwa familyal ak konesans lokal yo, toutpandan yo endike sous ak temwayaj yo rasanble.",
+      "The patron-saint festival of Saint-Louis, celebrated on August 25 according to local tradition, is a key community gathering. Fishing, agriculture, trade, and local exchange shape the commune's economy and daily life. Haitian coastal cuisine highlights seafood and local farm products. SudHorizon invites residents and natives of the commune to document traditions, artists, family histories, and local know-how, citing sources and testimonies gathered."
      ]
     ],
     [
@@ -145,9 +145,9 @@
     var PILOT_TXT = ["Commune pilote", "Komin pilòt", "Pilot commune"];
     var SRC_LBL = ["Sources", "Sous", "Sources"];
     var FOOT_TXT = [
-      "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
-      "© 2026 SudHorison · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
-      "© 2026 SudHorison · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
+      "© 2026 SudHorizon · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+      "© 2026 SudHorizon · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
+      "© 2026 SudHorizon · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
     ];
 
     function t(arr){ return arr ? arr[lang] : ""; }
@@ -155,19 +155,19 @@
     function renderDecouvrir(){
       var p = window.PAGE;
       document.documentElement.lang = ["fr", "ht", "en"][lang];
-      document.title = t(p.n) + " | SudHorison — Saint-Louis-du-Sud";
+      document.title = t(p.n) + " | SudHorizon — Saint-Louis-du-Sud";
 
       var topEl = document.getElementById("top");
       if(topEl){
         topEl.innerHTML =
           "<header>" +
             "<div class=\"top\">" +
-              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorison</b><small>Portail Grand Sud</small></span></a>" +
+              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorizon</b><small>Portail Grand Sud</small></span></a>" +
               "<div class=\"comm\"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>" + t(PILOT_TXT) + "</em></div>" +
               "<div class=\"lang\">" + LN.map(function(l, i){
                 return "<button type=\"button\" class=\"" + (i === lang ? "on" : "") + "\" onclick=\"window.__setLangDec(" + i + ")\">" + l + "</button>";
               }).join("") + "</div>" +
-              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorison\">" + t(DON_TXT) + "</a>" +
+              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorizon\">" + t(DON_TXT) + "</a>" +
             "</div>" +
             "<nav>" + NAV_ITEMS.map(function(item){
               return "<a href=\"" + item.f + "\" class=\"" + (item.k === p.k ? "on" : "") + "\">" + t(item.n) + "</a>";
