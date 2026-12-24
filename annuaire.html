@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Annuaire | SudHorison — Saint-Louis-du-Sud</title>
-  <meta name="description" content="SudHorison : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
+  <title>Annuaire | SudHorizon — Saint-Louis-du-Sud</title>
+  <meta name="description" content="SudHorizon : le portail citoyen du Grand Sud d’Haïti. Actualités, annuaire, économie, diaspora et participation citoyenne.">
   <meta name="theme-color" content="#0f766e">
   <link id="fav-icon" rel="icon" type="image/jpeg" href="vil.jpg">
   <link rel="apple-touch-icon" href="vil.jpg">
@@ -108,9 +108,9 @@
       don: ["💛 Faites un don", "💛 Fè yon don", "💛 Donate"],
       pilot: ["Commune pilote", "Komin pilòt", "Pilot commune"],
       foot: [
-        "© 2026 SudHorison · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
-        "© 2026 SudHorison · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
-        "© 2026 SudHorison · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
+        "© 2026 SudHorizon · Portail citoyen du Grand Sud (Saint-Louis-du-Sud)",
+        "© 2026 SudHorizon · Pòtay sitwayen Gran Sid (Sen Lwi di Sid)",
+        "© 2026 SudHorizon · Grand Sud Citizen Portal (Saint-Louis-du-Sud)"
       ]
     };
 
@@ -136,7 +136,7 @@
       if(!val){ msgEl.focus(); return; }
       var nmVal = (document.getElementById("f1") && document.getElementById("f1").value.trim()) || "";
       var subVal = (document.getElementById("f2") && document.getElementById("f2").value.trim()) || "";
-      var text = "[SudHorison - Annuaire Saint-Louis-du-Sud] " + nmVal + " | " + subVal + " | " + val;
+      var text = "[SudHorizon - Annuaire Saint-Louis-du-Sud] " + nmVal + " | " + subVal + " | " + val;
       resEl.innerHTML =
         "<div class=\"ok\">" + t(TXT.ok) + "<br>" +
         "<a target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=" + encodeURIComponent(text) + "\">" + t(TXT.wa) + "</a></div>";
@@ -145,19 +145,19 @@
     function renderAnnuaire(){
       var p = window.PAGE;
       document.documentElement.lang = ["fr", "ht", "en"][lang];
-      document.title = t(p.n) + " | SudHorison — Saint-Louis-du-Sud";
+      document.title = t(p.n) + " | SudHorizon — Saint-Louis-du-Sud";
 
       var topEl = document.getElementById("top");
       if(topEl){
         topEl.innerHTML =
           "<header>" +
             "<div class=\"top\">" +
-              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorison</b><small>Portail Grand Sud</small></span></a>" +
+              "<a class=\"brand\" href=\"index.html\"><span class=\"mk\">🌊</span><span><b>SudHorizon</b><small>Portail Grand Sud</small></span></a>" +
               "<div class=\"comm\"><span>📍 <b>Saint-Louis-du-Sud</b></span><em>" + t(TXT.pilot) + "</em></div>" +
               "<div class=\"lang\">" + LN.map(function(l, i){
                 return "<button type=\"button\" class=\"" + (i === lang ? "on" : "") + "\" onclick=\"window.__setLangAnn(" + i + ")\">" + l + "</button>";
               }).join("") + "</div>" +
-              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorison\">" + t(TXT.don) + "</a>" +
+              "<a class=\"don\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/50939045395?text=Bonjou%20SudHorizon\">" + t(TXT.don) + "</a>" +
             "</div>" +
             "<nav>" + NAV_ITEMS.map(function(item){
               return "<a href=\"" + item.f + "\" class=\"" + (item.k === p.k ? "on" : "") + "\">" + t(item.n) + "</a>";
