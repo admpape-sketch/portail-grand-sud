@@ -186,11 +186,11 @@
     ]
    ],
    "gallery": [
-    "san1.jpeg", "san2.jpeg", "san3.jpeg", "san4.jpeg",
-    "san5.jpeg", "san6.jpeg", "san7.jpeg", "san8.jpeg",
-    "san9.jpeg", "san0.jpeg", "san11.jpeg", "san12.jpeg",
-    "san13.jpeg", "san14.jpeg", "san15.jpeg", "san16.jpeg",
-    "san17.jpeg", "t1.jpeg"
+    "san1.jpg", "san2.jpg", "san3.jpg", "san4.jpg",
+    "san5.jpg", "san6.jpg", "san7.jpg", "san8.jpg",
+    "san9.jpg", "san10.jpg", "san11.jpg", "san12.jpg",
+    "san13.jpg", "san14.jpg", "san16.jpg",
+    "san0.jpg", "san15.jpg", "san17.jpg", "t1.jpg"
    ],
    "sources": [
     ["Bulletin no 15 de l’ISPAN (2010)", "https://www.haitidocs.org/doc/ispan-bulletin-2010-08?lang=fr"],
@@ -250,6 +250,35 @@
 
     function t(arr){ return arr ? arr[lang] : ""; }
 
+    function candidateUrls(file){
+      var base = file.replace(/\.(jpe?g|png|webp)$/i, "");
+      return [
+        file,
+        base + ".jpeg",
+        "img/" + file,
+        "img/" + base + ".jpeg"
+      ];
+    }
+
+    function applySmartSrc(imgEl, file, onResolved){
+      var urls = candidateUrls(file);
+      var i = 0;
+      function next(){
+        if(i >= urls.length){
+          if(onResolved) onResolved(null);
+          return;
+        }
+        var url = urls[i++];
+        imgEl.onload = function(){
+          imgEl.dataset.resolvedSrc = url;
+          if(onResolved) onResolved(url);
+        };
+        imgEl.onerror = next;
+        imgEl.src = url;
+      }
+      next();
+    }
+
     var lbIdx = 0;
     var lbEl = document.getElementById("lightbox");
     var lbImg = document.getElementById("lb-img");
@@ -259,7 +288,9 @@
       var list = window.PAGE.gallery || [];
       if(!list.length || !lbEl) return;
       lbIdx = (i + list.length) % list.length;
-      lbImg.src = list[lbIdx];
+      var file = list[lbIdx];
+      var thumb = document.querySelector('.gallery-item[data-idx="' + lbIdx + '"] img');
+      lbImg.src = (thumb && thumb.dataset.resolvedSrc) ? thumb.dataset.resolvedSrc : file;
       lbImg.alt = "Saint-Louis-du-Sud — Photo " + (lbIdx + 1);
       lbCount.textContent = (lbIdx + 1) + " / " + list.length;
       lbEl.classList.add("open");
@@ -323,9 +354,8 @@
             "<p>" + t(GAL_DESC) + "</p>" +
             "<div class=\"gallery-grid\">" +
               p.gallery.map(function(file, idx){
-                return "<div class=\"gallery-item\" onclick=\"window.__openLb(" + idx + ")\">" +
-                  "<img src=\"" + file + "\" alt=\"Saint-Louis-du-Sud " + (idx + 1) + "\" loading=\"lazy\" " +
-                  "onerror=\"if(!this.dataset.sub){this.dataset.sub='1';this.src='img/" + file + "';}\">" +
+                return "<div class=\"gallery-item\" data-idx=\"" + idx + "\" onclick=\"window.__openLb(" + idx + ")\">" +
+                  "<img data-file=\"" + file + "\" alt=\"Saint-Louis-du-Sud " + (idx + 1) + "\" loading=\"lazy\">" +
                 "</div>";
               }).join("") +
             "</div>" +
@@ -345,6 +375,10 @@
           "</section>" +
           "<div id=\"cards\" class=\"cards\">" + cardsHtml + galleryHtml + "</div>" +
           sourcesHtml;
+
+        appEl.querySelectorAll(".gallery-item img[data-file]").forEach(function(img){
+          applySmartSrc(img, img.dataset.file);
+        });
       }
 
       var footEl = document.getElementById("foot");
