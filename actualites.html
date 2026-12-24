@@ -17,9 +17,11 @@
     .news-item{background:rgba(15,23,42,.03);border:1px solid var(--bd,rgba(0,0,0,.1));border-left:4px solid #c2410c;border-radius:12px;padding:14px 16px}
     .news-item.alert-box{border-left-color:#d97706}
     .news-item.agenda-box{border-left-color:#0b5ed7}
+    .news-item.obituary-box{border-left-color:#475569;background:rgba(71,85,105,.05)}
     .news-badge{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:3px 8px;border-radius:999px;background:rgba(194,65,12,.12);color:#c2410c;margin-bottom:6px}
     .news-badge.alert{background:rgba(217,119,6,.14);color:#b45309}
     .news-badge.agenda{background:rgba(11,94,215,.12);color:#0b5ed7}
+    .news-badge.obituary{background:rgba(71,85,105,.16);color:#334155}
     .news-item h3{margin:0 0 8px;font-size:16px;line-height:1.35}
     .news-item p{margin:0 0 8px;line-height:1.55}
     .news-item ol,.news-item ul{margin:6px 0 10px 20px;padding:0;line-height:1.55}
@@ -27,6 +29,9 @@
     .news-loc{font-size:13px;background:rgba(11,94,215,.06);border-radius:8px;padding:6px 10px;margin:8px 0;line-height:1.45}
     .news-ref{margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd,rgba(0,0,0,.15));font-size:12px;opacity:.9;line-height:1.45}
     .news-ref strong{font-weight:700}
+    .obituary-card{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
+    .obituary-photo{width:112px;height:132px;object-fit:cover;border-radius:10px;border:1px solid var(--bd,rgba(0,0,0,.15));flex:none;background:#e2e8f0}
+    .obituary-body{flex:1;min-width:220px}
   </style>
 </head>
 
@@ -124,6 +129,22 @@
 
     '</div>';
 
+  var CARNET_2026_HTML =
+    '<div class="news-feed">' +
+      '<article class="news-item obituary-box">' +
+        '<span class="news-badge obituary">Avis de décès · Hommage communautaire</span>' +
+        '<h3>Disparition d\'Yvelande — Une grande perte pour Saint-Louis-du-Sud</h3>' +
+        '<div class="obituary-card">' +
+          '<img class="obituary-photo" src="yvelande.jpeg" alt="Yvelande" ' +
+          'onerror="if(!this.dataset.alt1){this.dataset.alt1=\'1\';this.src=\'img/yvelande.jpeg\';}else if(!this.dataset.alt2){this.dataset.alt2=\'1\';this.src=\'yvelande.jpg\';}else{this.style.display=\'none\';}">' +
+          '<div class="obituary-body">' +
+            '<p>La commune de Saint-Louis-du-Sud a perdu quelqu\'un qui lui était cher. Le départ d\'<strong>Yvelande</strong> représente une grande perte pour la communauté locale, ses proches et tous ceux qui ont partagé son chemin.</p>' +
+            '<p>SudHorizon adresse ses condoléances les plus sincères à sa famille, à ses amis et à l\'ensemble des habitants éprouvés par ce deuil.</p>' +
+          '</div>' +
+        '</div>' +
+      '</article>' +
+    '</div>';
+
   window.PAGE = {
    "k": "actualites",
    "n": ["Actualités", "Nouvèl", "News"],
@@ -178,7 +199,12 @@
       "Avis officiels, campagnes de vaccination, distributions scolaires, hommages et communiqués des associations locales.",
       "Avi ofisyèl, kanpay vaksinasyon, distribisyon lekòl, omaj ak kominike asosyasyon lokal yo.",
       "Official notices, vaccination campaigns, school supply distributions, tributes, and statements from local associations."
-     ]
+     ],
+     {
+       "fr": CARNET_2026_HTML,
+       "kr": CARNET_2026_HTML,
+       "en": CARNET_2026_HTML
+     }
     ]
    ]
   };
